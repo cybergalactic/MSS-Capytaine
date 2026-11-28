@@ -101,13 +101,9 @@ if numel(w) < 2 || any(w < 0) || any(diff(w) <= 0)
     error('MSSCapytaine:InvalidFrequencies', ...
         'At least two increasing finite frequencies below the infinity marker are required.');
 end
-% Match the JONSWAP baseline in MSS computeManeuveringModel.
+% Match the Pierson-Moskowitz spectrum in Fossen (2025), Eq. (7), used by MSS.
 wFine = linspace(max(w(1),1e-6),w(end),1000)';
-gamma = 3.3;
-sigma = 0.09 * ones(size(wFine));
-sigma(wFine < omega_p) = 0.07;
-peak = exp(-0.5 * ((wFine - omega_p) ./ (sigma * omega_p)).^2);
-weight = wFine.^(-5) .* exp(-1.25 * (omega_p ./ wFine).^4) .* gamma.^peak;
+weight = wFine.^(-5) .* exp(-0.74 * (omega_p ./ wFine).^4);
 m0 = trapz(wFine,weight);
 if ~isfinite(m0) || m0 <= 0
     error('MSSCapytaine:InvalidSpectrum', ...
@@ -124,8 +120,10 @@ for i = 1:6
     end
 end
 vessel.powerBased.omega_p = omega_p;
-vessel.powerBased.spectrumType = 'JONSWAP';
-vessel.powerBased.gamma = gamma;
+vessel.powerBased.spectrumType = 'PM';
+if isfield(vessel.powerBased,'gamma')
+    vessel.powerBased = rmfield(vessel.powerBased,'gamma');
+end
 vessel.powerBased.A_eq = Aeq;
 vessel.powerBased.B_eq = Beq;
 vessel.powerBased.Bv = zeros(6);

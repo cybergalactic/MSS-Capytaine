@@ -101,7 +101,16 @@ class ReflectionTest(unittest.TestCase):
         np.testing.assert_array_equal(vessel['freqs'], [0., .8, 10.])
         np.testing.assert_allclose(panels['vertices'].min(axis=0), [-1., -.5, 0.])
         np.testing.assert_allclose(panels['vertices'].max(axis=0), [1., .5, 1.])
-        self.assertTrue(np.all(panels['faces'] >= 1))
+        vertices, faces = panels['vertices'], panels['faces']
+        self.assertTrue(np.all((faces >= 1) & (faces <= len(vertices))))
+        y = vertices[faces - 1, 1].mean(axis=1)
+        port = np.count_nonzero(y < -1e-12)
+        starboard = np.count_nonzero(y > 1e-12)
+        self.assertGreater(port, 0)
+        self.assertEqual(port, starboard)
+        with np.load(self.base/'support_files/generated_hull_panels.npz') as archive:
+            np.testing.assert_array_equal(archive['vertices'], vertices)
+            np.testing.assert_array_equal(archive['faces'], faces - 1)
 
 
 if __name__ == '__main__':

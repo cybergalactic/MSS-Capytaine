@@ -16,9 +16,8 @@ vessel = saved.vessel;
 vessel.powerBased = config.viscous_damping;
 vessel = computeVesselDamping(vessel,0.8);
 [T,zeta,omega,omega_n] = computeVesselPeriods(vessel);
-% The shared JONSWAP baseline changes the viscous roll damping slightly.
-assert(max(abs(T-[3.54720818003 3.52717578396 3.81649045370])) < 1e-6);
-assert(max(abs(zeta-[.212395732724 .201724799659 .103266941872])) < 1e-6);
+assert(max(abs(T-[3.54720817919 3.52704905031 3.81649403270])) < 1e-6);
+assert(max(abs(zeta-[.212395731668 .201553849046 .103275925686])) < 1e-6);
 assert(all(omega > 0) && all(omega_n > 0));
 
 % The 10 rad/s endpoint denotes infinity and cannot enter interpolation.

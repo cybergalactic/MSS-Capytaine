@@ -29,6 +29,8 @@ MGF, GDF and STL supply geometry, not precomputed added mass, damping or wave-fo
 
 The [catalogue](vessels_capytaine/README.md) includes CSV examples [testShip](vessels_capytaine/testShip_csv), [LAUV_marie](vessels_capytaine/LAUV_marie_csv), and approximate Otter twin-hull cases at [55 kg](vessels_capytaine/otter_55kg_csv) and [80 kg](vessels_capytaine/otter_80kg_csv), the public [Wigley STL](vessels_capytaine/wigley_stl), the MGF [supply vessel](vessels_capytaine/supply_mgf) and [S175](vessels_capytaine/s175_mgf), and the WAMIT [tanker](vessels_capytaine/tanker_gdf). These demonstrate the workflow; geometry, physical properties and numerical convergence still require validation.
 
+The [surveyUSV](vessels_capytaine/surveyUSV_csv) case is a generic 9 m shallow-V monohull for a zero-speed, six-degree-of-freedom roll-stabilization study.
+
 Author: Thor I. Fossen
 
 ## Guides for new users
@@ -46,7 +48,7 @@ Each vessel has a folder `vessels_capytaine/<vessel>_<format>/` containing `conf
 4. Copy `vessels_capytaine/myVessel_csv/myVessel.mat` to `MSS/HYDRO/vessels_capytaine/myVessel/`.
 5. Run MSS [SIMhydroVessel.m](https://github.com/cybergalactic/MSS/blob/master/CRAFT/SIMhydroVessel.m) to simulate the baseline model, then calibrate and validate it for the intended use.
 
-Damping inputs, including `nonlinear_456`, are stored in JSON and exported under `vessel.powerBased`. MATLAB/Octave computes `A_eq`, `B_eq` and the additional viscous damping `Bv` from these inputs. The common reference is **JONSWAP with peak 1.0 rad/s and gamma 3.3**; the peak can be overridden explicitly. Supply, S175 and tanker use roll damping-ratio increments of 0.1, 0.2 and 0.1 respectively. After a damping-only JSON edit, run `--update-damping` and copy the refreshed vessel MAT file to your simulation project. This preserves the frequency-dependent coefficients and RAOs and does not require another BEM solve.
+Damping inputs, including `nonlinear_456`, are stored in JSON and exported under `vessel.powerBased`. MATLAB/Octave computes `A_eq`, `B_eq` and the additional viscous damping `Bv` using the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Supply, S175 and tanker use roll damping-ratio increments of 0.1, 0.2 and 0.1 respectively. After a damping-only JSON edit, run `--update-damping` and copy the refreshed vessel MAT file to your simulation project. This preserves the frequency-dependent coefficients and RAOs and does not require another BEM solve.
 
 ### MSS model refinement and validation
 
@@ -121,6 +123,7 @@ python main.py testShip_csv
 python main.py LAUV_marie_csv
 python main.py otter_55kg_csv
 python main.py otter_80kg_csv
+python main.py surveyUSV_csv
 python main.py supply_mgf
 python main.py s175_mgf
 python main.py tanker_gdf
@@ -176,6 +179,7 @@ vessels_capytaine/
   LAUV_marie_csv/
   otter_55kg_csv/
   otter_80kg_csv/
+  surveyUSV_csv/
   testShip_csv/
   supply_mgf/
   s175_mgf/
@@ -305,7 +309,7 @@ The Otter examples use the same assumed physical hull at [55 kg](vessels_capytai
 
 Asymmetric demi-hulls need complete GDF/STL geometry, with overall port/starboard symmetry for the current heading mirroring. See the [geometry guide](How%20to%20configure%20the%20vessel%20JSON%20file.md#twin-hulls-and-catamarans).
 
-The power-based weighting peak is selected during MATLAB/Octave post-processing: `plotVesselHydrodynamics('otter_55kg', 1.5)` uses 1.5 rad/s; omitting the second argument uses the fixed **1.0 rad/s JONSWAP reference**, with gamma 3.3. The reference is a processing choice, not a vessel constant. This reweights saved A/B data without a Python rerun. See the [JSON and processing guide](How%20to%20configure%20the%20vessel%20JSON%20file.md#what-the-matlaboctave-viewer-computes) for interpretation.
+Set the Pierson–Moskowitz frequency parameter in MATLAB/Octave with `plotVesselHydrodynamics('otter_55kg', 1.5)`. This sets `omega_p` to 1.5 rad/s and places the spectral peak at approximately 1.32 rad/s. Omitting the second argument uses `omega_p = 1.0` rad/s. Post-processing reweights the saved A/B data without a Python rerun. See the [JSON and processing guide](How%20to%20configure%20the%20vessel%20JSON%20file.md#what-the-matlaboctave-viewer-computes) for the spectrum formula.
 
 JSON stores linear damping inputs and `nonlinear_456` roll/pitch/yaw multipliers in one place. Surface damping inputs use **`T_126` in seconds** for total surge, sway and yaw velocity-decay targets, together with `delta_zeta_345` for the restored modes. The former `kappa_126` percentage field is rejected with migration instructions. Submerged `T_1236` inputs are unchanged. MATLAB prints specified time constants beside the potential-flow maximum values and stops if a target requires negative additional viscous damping. These are diagonal equivalent-model targets; coupled decay times can differ.
 

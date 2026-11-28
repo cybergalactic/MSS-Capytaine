@@ -358,10 +358,10 @@ def run(config_path: Path) -> Path:
         mesh = reflection_mesh(mesh)
         if lid is not None:
             lid = reflection_mesh(lid)
-        # Plane clipping can subdivide centerline-crossing panels. Export
-        # the actual full mirrored solver mesh, rather than the input faces.
-        body_vertices = mesh.vertices.copy() - geometry_translation
-        faces = mesh.faces.copy()
+        # Merge the two halves so mirrored faces index the mirrored vertices.
+        export_mesh = mesh.merged()
+        body_vertices = export_mesh.vertices - geometry_translation
+        faces = export_mesh.faces
 
     body = cpt.FloatingBody(
         mesh=mesh,

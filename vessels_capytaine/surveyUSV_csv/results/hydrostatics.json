@@ -1,0 +1,144 @@
+{
+  "GM_T_m": 1.1188927547725935,
+  "volume_m3": 5.365852941240944,
+  "displaced_mass_kg": 5499.999264771967,
+  "body_mass_kg": 5500.0,
+  "center_of_buoyancy_m": [
+    -0.9581715021285763,
+    1.0595810684291888e-16,
+    0.16955251057335838
+  ],
+  "waterplane_area_m2": 18.521250000000002,
+  "center_of_mass_m": [
+    -0.9582,
+    0.0,
+    -0.3
+  ],
+  "rotation_center_m": [
+    -0.9582,
+    0.0,
+    -0.3
+  ],
+  "inertia_matrix_SI": [
+    [
+      5500.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      5500.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      5500.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      3346.2000000000003,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      27843.75,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      30115.799999999996
+    ]
+  ],
+  "hydrostatic_stiffness_SI": [
+    [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    [
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      186235.7990625,
+      0.0,
+      -47715.610200750045,
+      0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      0.0,
+      60369.85051364394,
+      -0.0,
+      0.0
+    ],
+    [
+      -0.0,
+      0.0,
+      -47715.610200750045,
+      -0.0,
+      909559.2172259979,
+      -0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ]
+  ],
+  "coordinate_system": "MSS FSD: x forward, y starboard, z down",
+  "geometry_coordinate_origin": "body-fixed origin",
+  "matrix_reference": "CG",
+  "submerged": false,
+  "submergence_depth_m": 0.0,
+  "mean_drift": {
+    "method": "Capytaine far-field diagonal mean drift",
+    "reference": "CG; MSS FSD",
+    "normalization": "load per incident wave amplitude squared",
+    "motion_damping": "potential radiation only",
+    "theta_step_deg": 0.5,
+    "coarser_grid_relative_norm_difference": [
+      8.960187082611275e-16,
+      3.518332118724992e-16,
+      0.004189699247015663
+    ]
+  },
+  "center_of_flotation_m": [
+    -0.7019892690828101,
+    0.0,
+    0.0
+  ]
+}

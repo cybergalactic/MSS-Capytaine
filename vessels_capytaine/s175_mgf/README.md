@@ -26,7 +26,7 @@ vessel = plotVesselHydrodynamics('s175');
 
 Results are written to `s175.mat`, `results/hydrostatics.json` and the generated hull-panel files. The format suffix stays in the catalogue folder; the MAT filename and body name remain `s175`.
 
-`T_126 = [11.9, 2, 1.8]` s, `delta_zeta_345 = [0, 0.2, 0]` and `nonlinear_456 = [5, 0, 0]` are example damping settings stored in JSON and the MAT file. At the default JONSWAP reference (peak 1.0 rad/s, gamma 3.3), T_max is approximately [55.1601, 2.03210, 2.05363] s. Damping-only edits can be applied with `python main.py s175_mgf --update-damping` without repeating BEM. See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md).
+`T_126 = [11.9, 2, 1.8]` s, `delta_zeta_345 = [0, 0.2, 0]` and `nonlinear_456 = [5, 0, 0]` are example damping settings stored in JSON and the MAT file. With the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s, T_max is approximately [54.0832, 2.25997, 2.42599] s. Damping-only edits can be applied with `python main.py s175_mgf --update-damping` without repeating BEM. See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md).
 
 The included saved MAT file contains zero-speed first-order hydrodynamics and diagonal mean-drift coefficients under `vessel.drift`. The drift coefficients are signed surge, sway and yaw loads per squared incident wave amplitude. Cross-frequency QTFs are not computed.
 
@@ -42,7 +42,7 @@ The maximum hull-panel radius is 0.74983 m, below wavelength/8 at 3.141593 rad/s
 - Displaced mass differs from the specified 24,609,620 kg by -0.1505%. Computed transverse GM is 0.979997 m.
 - Added mass and damping are symmetric, forbidden parity couplings are negligible, and effective mass is positive throughout the grid. Radiation damping is positive semidefinite within numerical roundoff (minimum normalized eigenvalue about -6.1e-10).
 - Reconstructing the first-order impedance equation gives a maximum relative RAO residual of 4.2e-15.
-- With the configured settings and the default 1.0 rad/s JONSWAP reference, time-constant feasibility checks pass. Natural heave/roll/pitch periods are 7.556, 18.014 and 7.090 s; damped periods are 7.631, 18.389 and 7.200 s, with damping ratios 0.140, 0.201 and 0.174.
+- With the configured settings and the default Pierson–Moskowitz weighting, time-constant feasibility checks pass. Natural heave, roll and pitch periods are 7.556, 18.014 and 7.090 s. Damped periods are 7.631, 18.394 and 7.200 s, with damping ratios 0.140, 0.202 and 0.174.
 - MSS first-order force and motion wave initialization passes with 100 frequencies and 24 directions. A 60-second heading-control simulation using the real MSS dynamics and RK4 remains finite (Hs 2 m, peak 1 rad/s, 0.05 s time step).
 
 The raw motion RAOs include potential damping only and have a sharp roll resonance; additional MSS damping is not embedded in them. These checks establish numerical consistency and a limited runtime check, not experimental validation or mesh convergence.

@@ -5,9 +5,9 @@ function vessel = plotVesselHydrodynamics(vessel_name, omega_p)
 %
 %   vessels_capytaine/<vessel_format>/<output_filename>
 %
-% The optional omega_p argument selects the MSS power-based weighting peak
-% in rad/s (default 1.0, the fixed MSS reference rather than a vessel constant).
-% An explicit value can be used to inspect another reference sea state.
+% The optional omega_p argument sets the frequency parameter in the
+% Pierson-Moskowitz weighting of Fossen (2025), Eq. (7), in rad/s (default 1.0).
+% The spectrum peaks at (4*0.74/5)^(1/4) times this parameter.
 % It uses the damping inputs exported from config.json.
 % T_126/T_1236 specify total diagonal velocity-decay time constants in seconds.
 % Infeasible targets produce an error with the potential-flow maximum values.

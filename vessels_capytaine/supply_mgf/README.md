@@ -26,6 +26,6 @@ vessel = plotVesselHydrodynamics('supply');
 
 Results are written to `supply.mat`, `results/hydrostatics.json` and the generated hull-panel files. The format suffix stays in the catalogue folder; the MAT filename and body name remain `supply`.
 
-`T_126 = [6.4, 2.4, 3.3]` s, `delta_zeta_345 = [0, 0.1, 0]` and `nonlinear_456 = [5, 0, 0]` are example damping settings stored in JSON and the MAT file. At the default JONSWAP reference (peak 1.0 rad/s, gamma 3.3), T_max is approximately [23.2448, 2.49945, 4.51327] s. The sway target was reduced from 2.5 to 2.4 s to keep additional viscous damping nonnegative. Damping-only edits can be applied with `python main.py supply_mgf --update-damping` without repeating BEM. See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md).
+`T_126 = [6.4, 2.4, 3.3]` s, `delta_zeta_345 = [0, 0.1, 0]` and `nonlinear_456 = [5, 0, 0]` are example damping settings stored in JSON and the MAT file. With the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s, T_max is approximately [24.7350, 2.91926, 5.48891] s. Damping-only edits can be applied with `python main.py supply_mgf --update-damping` without repeating BEM. See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md).
 
 The included saved MAT file contains zero-speed first-order hydrodynamics and diagonal mean-drift coefficients under `vessel.drift`. The drift coefficients are signed surge, sway and yaw loads per squared incident wave amplitude. Cross-frequency QTFs are not computed.

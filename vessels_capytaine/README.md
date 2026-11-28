@@ -8,6 +8,7 @@ Vessels are listed directly by name, followed by their geometry format. Each fol
 | [LAUV_marie_csv](LAUV_marie_csv/) | CSV offsets, submerged vehicle | `LAUV_marie.mat` |
 | [otter_55kg_csv](otter_55kg_csv/) | Approximate twin hull, no payload | `otter_55kg.mat` |
 | [otter_80kg_csv](otter_80kg_csv/) | Same hull, 25 kg payload | `otter_80kg.mat` |
+| [surveyUSV_csv](surveyUSV_csv/) | Generic shallow-V survey monohull | `surveyUSV.mat` |
 | [supply_mgf](supply_mgf/) | Archived ShipX MGF sections | `supply.mat` |
 | [s175_mgf](s175_mgf/) | Archived ShipX MGF sections | `s175.mat` |
 | [tanker_gdf](tanker_gdf/) | WAMIT GDF panels | `tanker.mat` |
@@ -33,8 +34,8 @@ JSON contains geometry, loading, frequency, meshing and damping inputs. Derived 
 
 All public geometry and results use MSS FSD. MGF/GDF keep their native file conventions and are converted internally. See the [JSON guide](../How%20to%20configure%20the%20vessel%20JSON%20file.md).
 
-The MGF cases produce zero-speed data. The solver exports diagonal Capytaine mean drift in `vessel.drift`, included in all eight supplied vessel MAT files. The testShip case also includes a line plot of the signed coefficients at all 36 headings. Cross-frequency QTFs are not computed.
+The MGF cases produce zero-speed data. The solver exports diagonal Capytaine mean drift in `vessel.drift`, included in all supplied vessel MAT files. The testShip case also includes a line plot of the signed coefficients at all 36 headings. Cross-frequency QTFs are not computed.
 
-MATLAB/Octave post-processing uses the fixed JONSWAP reference with peak 1.0 rad/s and gamma 3.3 unless an explicit peak is supplied. Damping settings are example inputs, checked for nonnegative additional viscous damping at that reference. See the [repository layout](../README.md#repository-layout) for the current vessel folders and output paths.
+MATLAB/Octave post-processing uses the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Damping settings are example inputs, checked for nonnegative additional viscous damping at that reference. See the [repository layout](../README.md#repository-layout) for the current vessel folders and output paths.
 
 Geometry readers supply geometry only; Capytaine solves every case. Additional geometry formats can follow the same interface. No ShipX result comparison is required.

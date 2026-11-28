@@ -19,8 +19,8 @@ Preview the sections before solving, then repeat to see the saved mesh:
 
 ```matlab
 plotVesselGeometry('otter_80kg')
-plotVesselHydrodynamics('otter_80kg')       % default JONSWAP peak: 1.0 rad/s
-plotVesselHydrodynamics('otter_80kg', 1.5)  % choose another weighting peak
+plotVesselHydrodynamics('otter_80kg')       % default PM parameter omega_p = 1.0 rad/s
+plotVesselHydrodynamics('otter_80kg', 1.5)  % set omega_p to 1.5 rad/s
 ```
 
 The result viewers are standalone; only this repository's `matlab/` directory is needed on the MATLAB/Octave path. Check mesh convergence before relying on the coefficients.

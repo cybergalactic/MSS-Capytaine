@@ -16,12 +16,12 @@ for c = 1:numel(cases)
     config = jsondecode(fileread(fullfile(base,'config.json')));
     saved = load(fullfile(base,config.output_filename));
     v = saved.vessel;
-    v.powerBased = config.viscous_damping;
-    peaks = [0.8 1.0];
+    assert(isequal(sort(fieldnames(v.powerBased)),sort(fieldnames(config.viscous_damping))));
+    referenceFrequencies = [0.8 1.0];
     if ~isempty(strfind(cases{c},'otter_'))
-        peaks(end+1) = 1.5; % Regression: current MSS treats explicit inputs as T.
+        referenceFrequencies(end+1) = 1.5;
     end
-    for wp = peaks
+    for wp = referenceFrequencies
         previousWarning = warning('query','MSS:LegacyKappa126');
         result = computeVesselDamping(v,wp);
         currentWarning = warning('query','MSS:LegacyKappa126');
@@ -40,7 +40,7 @@ base = fullfile(root,'vessels_capytaine','LAUV_marie_csv');
 config = jsondecode(fileread(fullfile(base,'config.json')));
 auvSaved = load(fullfile(base,config.output_filename));
 auv = auvSaved.vessel;
-auv.powerBased = config.viscous_damping;
+assert(isequal(sort(fieldnames(auv.powerBased)),sort(fieldnames(config.viscous_damping))));
 for wp = [0.8 1.5]
     result = computeVesselDamping(auv,wp);
     m = diag(result.M); d = diag(result.D);

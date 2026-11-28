@@ -252,13 +252,20 @@ $$
 
 At zero forward speed, Capytaine supplies zero damping at the zero- and infinite-frequency limits. The exported 10 rad/s endpoint is a plotting marker for infinity, not a finite-frequency sample. A finite curve that is still rising at its highest computed frequency has not demonstrated convergence to that limit. Do not interpolate to the infinity marker or include it as a finite point in a damping integral; the unresolved tail needs its own check.
 
-The weighting peak `omega_p` belongs to MATLAB/Octave post-processing, not the geometry JSON or the BEM solve. Select the wave-spectrum peak for the sea state being represented; do not move it to a vessel's radiation-damping peak to obtain larger equivalent damping. It does not change the saved frequency-dependent A/B data. The plotting helper accepts an optional peak frequency in rad/s:
+The MATLAB/Octave plotting helper accepts the Pierson–Moskowitz frequency parameter `omega_p` in rad/s. Set it for the sea state being represented.
 
 ```matlab
 vessel = plotVesselHydrodynamics('otter_55kg', 1.5);
 ```
 
-Omitting it uses the fixed **1.0 rad/s JONSWAP reference**, with gamma 3.3. This is a processing baseline, not a universal vessel constant. The normalized spectrum uses the peak-frequency exponent coefficient 5/4, so its peak is at the requested `omega_p`. An explicit argument selects another reference peak. The helper records `omega_p`, `spectrumType` and `gamma` in the returned `vessel.powerBased`, alongside the calculated `A_eq`, `B_eq` and `Bv`. Processing changes the returned structure in memory; it does not rewrite the saved MAT file. Forward speed requires appropriate treatment of encounter frequencies and hydrodynamic coefficients; changing `omega_p` alone does not add forward-speed hydrodynamics. Small equivalent damping under low-frequency weighting does not imply small radiation damping at a higher roll resonance. No BEM rerun is needed to change this weighting.
+Omitting the argument uses **`omega_p = 1.0` rad/s**. The weighting follows Fossen (2025), Eq. (7).
+
+$$
+S(\omega) = \frac{8.1\times10^{-3}g^2}{\omega^5}
+\exp\!\left[-0.74\left(\frac{\omega_p}{\omega}\right)^4\right].
+$$
+
+The spectrum peaks at $(4\cdot0.74/5)^{1/4}\omega_p \approx 0.877\,\omega_p$. The amplitude factor cancels when the spectrum is normalized over the available finite frequency band. The helper records `omega_p`, `spectrumType = 'PM'`, `A_eq`, `B_eq` and `Bv` in the returned `vessel.powerBased` structure. Exported vessel MAT files store the damping inputs from JSON. Changing the weighting uses the saved A/B data without a BEM rerun. Forward-speed calculations require encounter frequencies and the hydrodynamic coefficients for the selected speed.
 
 Here B_v is the **additional diagonal viscous damping** calculated from the JSON settings. M includes added mass; it is not just the dry rigid-body mass. G denotes the hydrostatic restoring matrix. Translation damping coefficients have units N s/m; rotational damping coefficients have units N m s/rad. Positive damping opposes velocity: its force/moment is −Dν.
 
@@ -302,19 +309,19 @@ $$
 
 At Tᵢ = Tᵢ,max, radiation damping alone meets the requested time constant. If B_eq,ii = 0 there is no finite upper limit. A larger requested T would require cancelling radiation damping. MATLAB reports all offending motions with their requested and maximum values and stops; it never silently clamps inputs. A measured time constant outside this limit flags incompatibility with the selected equivalent model, not proof that the measurement is wrong. The maxima are recomputed whenever the post-processing weighting changes. Coupled modal decay times can differ from these diagonal targets.
 
-The supplied surface examples use these **starting estimates**, checked against the saved results at the default 1.0 rad/s JONSWAP reference:
+The supplied surface examples use these **starting estimates**, checked against the saved results with the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s.
 
 | Case | T_126 [s]: surge, sway, yaw | Basis |
 | --- | --- | --- |
 | testShip | [20, 8, 20] | Synthetic example estimates. |
-| Supply | [6.4, 2.4, 3.3] | Example preset, adjusted for feasibility at the reference peak. |
-| S175 | [11.9, 2, 1.8] | Example preset, checked at the reference peak. |
-| Tanker | [47.3, 3.4, 4.4] | Example preset, adjusted for feasibility at the reference peak. |
+| Supply | [6.4, 2.4, 3.3] | Example preset checked with the reference weighting. |
+| S175 | [11.9, 2, 1.8] | Example preset checked with the reference weighting. |
+| Tanker | [47.3, 3.4, 4.4] | Example preset checked with the reference weighting. |
 | Wigley | [80, 8, 12] | Idealized STL example estimates. |
 | Otter 80 kg | [5, 0.5, 1] | Starting values from the sea-trial-calibrated MSS Otter model; transfer to the approximate wave model still needs validation. |
 | Otter 55 kg | [5, 0.5, 1] | Same starting values, without an independent 55 kg calibration. |
 
-For example, supply T_max is approximately [23.2448, 2.49945, 4.51327] s at the 1.0 rad/s JONSWAP reference. Its former 2.5 s sway input slightly exceeds that limit; the supplied value is now 2.4 s. The tanker maxima are approximately [49.6743, 3.57288, 4.63510] s. These limits depend on the saved hydrodynamics and reference spectrum; an explicit peak override can require different feasible targets. No value in this table is a universal vessel-class default.
+With the default weighting, supply T_max is approximately [24.7350, 2.91926, 5.48891] s and tanker T_max is approximately [50.2096, 3.64193, 4.84612] s. These limits depend on the saved hydrodynamics and reference spectrum. Changing `omega_p` can change the feasible range.
 
 ### Restored motions: increments in damping ratio
 
@@ -446,7 +453,7 @@ The generated `vessel.main` contains properties used by MSS. JSON does not conta
 
 ### Optional reflection symmetry
 
-`reflection_symmetry: true` enables Capytaine's native port-starboard symmetry for generated CSV/MGF section meshes. The CG must lie on the centerline and the inertia must have the same reflection symmetry; incompatible inputs are rejected. Both the hull and free-surface lid retain symmetry in the solver. Results and exported panels still describe the full hull. This option is enabled for S175 and defaults to false elsewhere.
+`reflection_symmetry: true` enables Capytaine's native port-starboard symmetry for generated CSV/MGF section meshes. The CG must lie on the centerline and the inertia must have the same reflection symmetry; incompatible inputs are rejected. Both the hull and free-surface lid retain symmetry in the solver. Results and exported panels describe the full wetted hull. S175 and surveyUSV enable this option.
 
 ## Mean-drift coefficients
 

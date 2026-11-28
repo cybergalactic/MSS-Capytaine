@@ -62,7 +62,7 @@ As a surface vessel, `testShip` uses total velocity-decay targets for surge, swa
 }
 ```
 
-`T_126` is in seconds, ordered surge, sway, yaw. These are synthetic example estimates, checked below the computed potential-flow maxima at the default 1.0 rad/s JONSWAP reference. MATLAB reports T_max and rejects infeasible targets rather than adding negative viscous damping. `delta_zeta_345` adds 10% of critical damping in roll, with no additional heave or pitch damping. See the [equations and migration instructions](../../How%20to%20configure%20the%20vessel%20JSON%20file.md#viscous-damping-equations-and-examples).
+`T_126` is in seconds, ordered surge, sway, yaw. These synthetic example estimates are below the computed potential-flow maxima with the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s. MATLAB reports T_max and rejects infeasible targets rather than adding negative viscous damping. `delta_zeta_345` adds 10% of critical damping in roll, with no additional heave or pitch damping. See the [equations and migration instructions](../../How%20to%20configure%20the%20vessel%20JSON%20file.md#viscous-damping-equations-and-examples).
 
 Python stores these inputs in `vessel.powerBased`. The MATLAB processing helper applies the linear inputs; current MSS loads the linear inputs and nonlinear angular multipliers from the MAT file. After damping-only JSON edits, run `python main.py testShip --update-damping`; no BEM rerun is needed. Submerged cases use T_1236 and delta_zeta_45.
 

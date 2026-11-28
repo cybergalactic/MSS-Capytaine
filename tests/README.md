@@ -40,7 +40,7 @@ These check source formats, saved panel data, catalogue lookup with MSS names on
 
 Also run `testDamping()` and `testStandalonePeriods()`. They check catalogue damping targets, infeasible inputs, migration of old MAT metadata, coupled natural periods, and exclusion of the 10 rad/s infinity marker. Neither requires an MSS installation, graphics or a BEM solve.
 
-The default processing reference is JONSWAP with peak **1.0 rad/s** and gamma **3.3**. With an optional sibling MSS checkout, also run `testPowerBasedSpectrum()` to compare both averaging implementations against dense independent integration of the wave-generation spectrum. It checks explicit peak overrides, the fixed default despite stale cached peaks, infinity-marker exclusion, floating/submerged damping and the roll-only increment.
+The default Pierson–Moskowitz frequency parameter is **`omega_p = 1.0` rad/s**. With a sibling MSS checkout using Fossen (2025), Eq. (7), run `testPowerBasedSpectrum()` to compare both averaging implementations against independent integration of that spectrum. It checks explicit frequency parameters, the fixed default with legacy metadata, infinity-marker exclusion, floating and submerged damping, and the roll-only increment.
 
 ## MGF geometry workflow
 
