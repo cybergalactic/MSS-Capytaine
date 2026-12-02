@@ -6,6 +6,7 @@ Vessels are listed directly by name, followed by their geometry format. Each fol
 | --- | --- | --- |
 | [testShip_csv](testShip_csv/) | Native CSV offsets | `testShip.mat` |
 | [LAUV_marie_csv](LAUV_marie_csv/) | CSV offsets, submerged vehicle | `LAUV_marie.mat` |
+| [blueROV2_stl](blueROV2_stl/) | Prepared STL, submerged open-frame vehicle | `blueROV2.mat` |
 | [otter_55kg_csv](otter_55kg_csv/) | Approximate twin hull, no payload | `otter_55kg.mat` |
 | [otter_80kg_csv](otter_80kg_csv/) | Same hull, 25 kg payload | `otter_80kg.mat` |
 | [surveyUSV_csv](surveyUSV_csv/) | Generic shallow-V survey monohull | `surveyUSV.mat` |

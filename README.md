@@ -31,6 +31,12 @@ The [catalogue](vessels_capytaine/README.md) includes CSV examples [testShip](ve
 
 The [surveyUSV](vessels_capytaine/surveyUSV_csv) case is a generic 9 m shallow-V monohull for a zero-speed, six-degree-of-freedom roll-stabilization study.
 
+The standard six-thruster BlueROV2 is available as an open-frame STL case at 1 m submergence. It includes the source geometry, a prepared panel mesh, and the generated MSS vessel data. [BlueROV2 case](vessels_capytaine/blueROV2_stl/)
+
+![BlueROV2 open-frame underwater vehicle](vessels_capytaine/blueROV2_stl/BlueROV2-Iso.png)
+
+*Photograph by Blue Robotics. [Media kit](https://bluerobotics.com/press/)*
+
 Author: Thor I. Fossen
 
 ## Guides for new users
@@ -121,6 +127,7 @@ List or select vessel-format catalogue folders (unique short names also work):
 python main.py --list
 python main.py testShip_csv
 python main.py LAUV_marie_csv
+python main.py blueROV2_stl
 python main.py otter_55kg_csv
 python main.py otter_80kg_csv
 python main.py surveyUSV_csv
@@ -177,6 +184,7 @@ matlab/                         Two public plotting functions
   private/                      Internal source/mesh readers and catalogue lookup
 vessels_capytaine/
   LAUV_marie_csv/
+  blueROV2_stl/
   otter_55kg_csv/
   otter_80kg_csv/
   surveyUSV_csv/

@@ -354,7 +354,7 @@ Consequently, the surface example `[0.0, 0.1, 0.0]` adds no viscous damping in h
 
 `nonlinear_456 = [kappa4, kappa5, kappa6]` is exported under `vessel.powerBased`. MSS uses the multipliers in the diagonal angular damping coefficients: `D44 * (1 + kappa4 * abs(p))`, and similarly for pitch and yaw. Entries must be finite and nonnegative, with units s/rad. Omitting the field in an older custom JSON assumes `[0, 0, 0]`; all catalogue JSON files specify it explicitly.
 
-The active MSS test-script values have priority: supply, S175 and tanker use `[5, 0, 0]`; testShip and LAUV use `[5, 5, 0]`. The other catalogue cases use zero nonlinear multipliers. Roll damping-ratio increments remain 0.1 for supply/tanker/testShip/Wigley and 0.2 for S175/Otter/LAUV. These are modeling inputs for testing and require recalibration for vessel-specific applications. The two WAMIT-only MSS cases, FPSO and semisub, keep their existing presets.
+The active MSS test-script values take priority. Supply, S175 and tanker use `[5, 0, 0]`. TestShip and LAUV use `[5, 5, 0]`. The BlueROV2 catalogue example uses the rule-of-thumb setting `[5, 5, 5]`. The other catalogue cases use zero nonlinear multipliers. Roll damping-ratio increments remain 0.1 for supply/tanker/testShip/Wigley and 0.2 for S175/Otter/LAUV/BlueROV2. These are modeling inputs for testing and require recalibration for vessel-specific applications. The two WAMIT-only MSS cases, FPSO and semisub, keep their existing presets.
 
 ### Submerged vehicles: four velocity-decay time constants
 
@@ -460,6 +460,8 @@ The generated `vessel.main` contains properties used by MSS. JSON does not conta
 Every new solve exports `vessel.drift.w` and `vessel.drift.coeff{j}` for Chapter 10, with j=1,2,3 representing physical DOFs 1,2,6. Arrays use `(frequency, heading, speed)` and the same finite-frequency and full-heading grids as the RAOs; only zero speed is computed. Coefficients are real signed loads per incident amplitude squared, referenced to CG in MSS FSD. The far-field method computes horizontal surge/sway forces and yaw moment only. It does not supply heave, roll or pitch drift loads, or cross-frequency QTFs.
 
 The motion contribution uses the exported potential-flow RAOs. The MSS damping settings are separate from drift and the saved motion RAOs. Each mean-drift coefficient is a signed load per squared incident wave amplitude.
+
+The BlueROV2 case illustrates how local refinement of `omega_rad_s` reveals sign changes near lightly damped modes. See the frequency-grid choice and the limits on interpreting peak drift values in the [BlueROV2 case notes](vessels_capytaine/blueROV2_stl/README.md#frequency-grid-and-mean-drift).
 
 The optional numeric `mean_drift_theta_step_deg` controls Kochin angular integration, defaults to 0.5 degrees, must be in (0,10], and must divide 360 exactly. No extra JSON field is required with the default. The solver compares the chosen grid against twice that spacing when the interval count is even, records the componentwise relative norm differences in `hydrostatics.json`, and warns above 2%. Finer angular sampling does not compensate for a coarse hull mesh. Check high-frequency behavior and convergence before using mean drift quantitatively. No negative coefficients are clipped or converted to magnitudes.
 
