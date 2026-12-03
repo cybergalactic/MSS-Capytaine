@@ -82,13 +82,18 @@ The exported `vessel` structure contains:
 | `C` | Hydrostatic restoring matrix |
 | `forceRAO` | First-order wave-excitation force RAOs |
 | `motionRAO` | First-order motion RAOs computed with potential damping `B` |
+| `hydrodynamic_reference` | Reference point for the hydrodynamic matrices and RAOs (`'CG'`) |
+| `CO` | Name of the default simulation origin (`'CG'`) |
+| `r_bG`, `r_bB` | Column vectors from `CO` to CG and CB, respectively, in FSD metres |
 | `drift.w`, `drift.coeff{1:3}` | Finite-frequency, signed mean-drift coefficients for surge/sway/yaw per squared wave amplitude |
 | `freqs` | Coefficient frequency grid |
 | `headings` | Full directional grid |
 | `velocities` | Vessel-speed grid, currently `[0]` |
 | `powerBased` | Inputs used by MATLAB to compute the constant power-based `Bv` |
 
-For surface vessels, `vessel.main.CF` stores the center of flotation in the same MSS FSD body coordinates as `vessel.main.CG` and `vessel.main.CB`. Thus `x_F = CF(1) - CG(1)`. The hydrostatic restoring matrix is constructed as `G35 = G53 = -G33*x_F` and includes the corresponding `G33*x_F^2` contribution in `G55`.
+The exported default places `CO` at the center of gravity (CG). Thus `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:)`. The positions in `vessel.main.CG` and `vessel.main.CB` are relative to the geometry origin. An MSS model that uses another origin must express its lever arms, matrices and loads at that point.
+
+For surface vessels, `vessel.main.CF` stores the center of flotation in the same geometry coordinates as `vessel.main.CG` and `vessel.main.CB`. Thus `x_F = CF(1) - CG(1)`. The hydrostatic restoring matrix is constructed as `G35 = G53 = -G33*x_F` and includes the corresponding `G33*x_F^2` contribution in `G55`.
 
 Pre-generated copies are included in the MSS [`HYDRO/vessels_capytaine`](https://github.com/cybergalactic/MSS/tree/master/HYDRO/vessels_capytaine) catalog. You need Python and Capytaine to regenerate the hydrodynamic data, but not to load the included `.mat` files in MSS.
 

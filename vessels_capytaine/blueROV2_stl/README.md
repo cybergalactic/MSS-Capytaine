@@ -16,6 +16,12 @@ python main.py blueROV2_stl
 
 The case writes `blueROV2.mat` beside `config.json`. The MATLAB/Octave viewers accept `plotVesselGeometry('blueROV2')` and `plotVesselHydrodynamics('blueROV2')` with the repository's `matlab/` directory on the path.
 
+## Geometry and simulation origins
+
+`vessel.main.CG` and `vessel.main.CB` locate the two centers relative to the mesh origin in MSS FSD. The exported matrices and wave moments are referenced to CG. The file specifies `vessel.CO = 'CG'` and provides the restoring lever arms `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:)`. The MSS BlueROV2 model also subtracts the mesh-relative CG position from the mesh coordinates of the thrusters to form their moment arms.
+
+For a screw transformation from CG to another simulation origin, use the vector from that origin to CG as the argument to `Hmtrx`. At CG, `Hmtrx(r_bG)` is the identity. When the target is the mesh origin, the argument is `vessel.main.CG(:)`.
+
 ## Frequency grid and mean drift
 
 The catalogue uses 47 finite frequencies from 0.1 to 9.5 rad/s, with 0.05 rad/s spacing from 2 to 3 rad/s. This spacing shows the drift sign changes around the pitch and roll modes at about 2.37 and 2.66 rad/s. Treat the peak values near these modes as qualitative. The motion response in the far-field drift calculation uses radiation damping alone, and both modes radiate very weakly. [Drift grid comparison](results/plots/blueROV2_mean_drift_2to3.png)

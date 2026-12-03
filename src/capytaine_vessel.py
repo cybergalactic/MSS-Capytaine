@@ -181,6 +181,8 @@ def write_vessel(
     """Write zero-speed Capytaine results as an MSS vessel structure.
 
     Hydrodynamic quantities use MSS FSD axes and are referenced to CG.
+    The default simulation origin (CO) is CG. The exported r_bG and r_bB
+    are column vectors from CO to CG and CB, respectively.
 
     The hydrodynamic frequency vector is
 
@@ -345,9 +347,8 @@ def write_vessel(
             / (lpp * breadth * draft)
         ),
 
-        # MSS FSD coordinates:
-        # x forward, y starboard, z down,
-        # waterline origin.
+        # MSS FSD positions relative to the geometry origin.
+        # Surface geometry uses the design waterline as z = 0.
         "CG": cg,
         "CB": cb,
 
@@ -607,6 +608,10 @@ def write_vessel(
 
         "hydrodynamic_reference": "CG",
         "hydrodynamic_source": "Capytaine",
+
+        "CO": "CG",
+        "r_bG": np.zeros((3, 1)),
+        "r_bB": (cb - cg).reshape(3, 1),
 
         "powerBased": power_based,
 

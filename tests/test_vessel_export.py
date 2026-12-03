@@ -49,8 +49,8 @@ class VesselExportTest(unittest.TestCase):
         ds['mean_drift_force'] = (('omega','wave_direction','drift_dof'),
             np.tile([[1.,0.,0.],[2.,-3.,4.],[-1.,0.,0.]], (3,1,1)))
         ds = ds.assign_coords(drift_dof=['Surge','Sway','Yaw'])
-        hydro = dict(body_mass_kg=100., volume_m3=.1, center_of_mass_m=[0., 0., 0.],
-                     center_of_buoyancy_m=[0., 0., 1.], center_of_flotation_m=[0., 0., 0.],
+        hydro = dict(body_mass_kg=100., volume_m3=.1, center_of_mass_m=[1., 0., 2.],
+                     center_of_buoyancy_m=[1.5, 0., 1.], center_of_flotation_m=[1., 0., 0.],
                      demihull_spacing_m=2.)
         vertices = np.array([[-2., -1., -1.], [2., -1., -1.], [0., 1., 0.]])
         faces = np.array([[0, 1, 2, 2]])
@@ -62,7 +62,8 @@ class VesselExportTest(unittest.TestCase):
                          T_126=np.array([10., 2., 3.]), delta_zeta_345=np.array([0., .1, 0.]),
                          nonlinear_456=np.array([5., 0., 0.]))
             vessel = loadmat(path, simplify_cells=True)['vessel']
-            raw = loadmat(path)['vessel'][0,0]['drift'][0,0]
+            raw_vessel = loadmat(path)['vessel'][0,0]
+            raw = raw_vessel['drift'][0,0]
             self.assertTrue((path.parent/'results/generated_hull_panels.mat').is_file())
             self.assertTrue((path.parent/'results/generated_hull_panels.npz').is_file())
             self.assertFalse((path.parent/'generated_hull_panels.mat').exists())
@@ -73,6 +74,12 @@ class VesselExportTest(unittest.TestCase):
                     'viscous_damping_model', 'second_order_drift'):
             self.assertNotIn(key, vessel)
         self.assertEqual(vessel['hydrodynamic_source'], 'Capytaine')
+        self.assertEqual(vessel['hydrodynamic_reference'], 'CG')
+        self.assertEqual(vessel['CO'], 'CG')
+        np.testing.assert_array_equal(raw_vessel['r_bG'], [[0.], [0.], [0.]])
+        np.testing.assert_array_equal(raw_vessel['r_bB'], [[.5], [0.], [-1.]])
+        np.testing.assert_array_equal(vessel['main']['CG'], [1., 0., 2.])
+        np.testing.assert_array_equal(vessel['main']['CB'], [1.5, 0., 1.])
         np.testing.assert_array_equal(vessel['powerBased']['nonlinear_456'], [5.,0.,0.])
         for key in ('m', 'CG', 'CB', 'CF', 'GM_T', 'GM_L', 'C_B', 'nabla', 'Lpp', 'B', 'T'):
             self.assertIn(key, vessel['main'])
