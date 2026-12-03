@@ -56,10 +56,10 @@ def assembly_field(vertices, faces):
     return density, grid
 
 
-def exterior_mesh(density, grid):
+def exterior_mesh(density, grid, *, iso_level=ISO_LEVEL, target_faces=TARGET_FACES):
     """Keep the main exterior and simplify it with intersection blocking."""
     vertices, faces, _ = igl.marching_cubes(
-        density.ravel(order="F"), grid, *density.shape, ISO_LEVEL + 0.00001,
+        density.ravel(order="F"), grid, *density.shape, iso_level + 0.00001,
     )
     edges = faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2)
     graph = coo_matrix((np.ones(len(edges)), edges.T), shape=(len(vertices),) * 2)
@@ -71,7 +71,7 @@ def exterior_mesh(density, grid):
     if signed_volume(vertices, faces) < 0:
         faces = faces[:, ::-1].copy()
     vertices, faces, _, _ = igl.qslim(
-        vertices, faces.astype(np.int32), TARGET_FACES, block_intersections=True,
+        vertices, faces.astype(np.int32), target_faces, block_intersections=True,
     )
     return vertices, faces
 
@@ -136,7 +136,8 @@ def validate_mesh(vertices, faces):
         raise ValueError("The panel mesh must be port–starboard symmetric")
 
 
-def write_stl(path, vertices, faces):
+def write_stl(path, vertices, faces, *,
+              header=b"BlueROV2 BEM FSD m; patrickelectric/bluerov_ros_playground; see README.md"):
     triangles = vertices[faces].astype(np.float32)
     normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
     lengths = np.linalg.norm(normals, axis=1)
@@ -147,7 +148,6 @@ def write_stl(path, vertices, faces):
     ])
     records["normal"] = normals / lengths[:, None]
     records["vertices"] = triangles
-    header = b"BlueROV2 BEM FSD m; patrickelectric/bluerov_ros_playground; see README.md"
     path.write_bytes(header.ljust(80, b"\0") + struct.pack("<I", len(faces)) + records.tobytes())
 
 

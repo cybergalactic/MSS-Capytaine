@@ -2,11 +2,14 @@
 
 Vessels are listed directly by name, followed by their geometry format. Each folder contains `config.json`, source geometry, a README and the main vessel MAT file. Supporting hydrostatics, generated panels and plots are stored under `results/` (or the configured `output_dir`).
 
+Use `vessels_capytaine/<case>/_local/` for private CAD files, reference PDFs, and other files specific to your checkout. Git ignores this directory in each vessel case. Keep the geometry referenced by `config.json` with the published case so the hydrodynamic results can be regenerated from a fresh checkout.
+
 | Folder | Geometry | MAT filename |
 | --- | --- | --- |
 | [testShip_csv](testShip_csv/) | Native CSV offsets | `testShip.mat` |
 | [LAUV_marie_csv](LAUV_marie_csv/) | CSV offsets, submerged vehicle | `LAUV_marie.mat` |
 | [blueROV2_stl](blueROV2_stl/) | Prepared STL, submerged open-frame vehicle | `blueROV2.mat` |
+| [blueROV2Heavy_stl](blueROV2Heavy_stl/) | Prepared STL, eight-thruster Heavy Configuration | `blueROV2Heavy.mat` |
 | [otter_55kg_csv](otter_55kg_csv/) | Approximate twin hull, no payload | `otter_55kg.mat` |
 | [otter_80kg_csv](otter_80kg_csv/) | Same hull, 25 kg payload | `otter_80kg.mat` |
 | [surveyUSV_csv](surveyUSV_csv/) | Generic shallow-V survey monohull | `surveyUSV.mat` |

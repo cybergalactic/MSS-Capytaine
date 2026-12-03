@@ -37,6 +37,12 @@ The standard six-thruster BlueROV2 is available as an open-frame STL case at 1 m
 
 *Photograph by Blue Robotics. [Media kit](https://bluerobotics.com/press/)*
 
+The eight-thruster BlueROV2 Heavy Configuration has its own STL mesh and Capytaine calculation at the same reference submergence. [BlueROV2 Heavy case](vessels_capytaine/blueROV2Heavy_stl/)
+
+![BlueROV2 Heavy Configuration with four outboard vertical thrusters](vessels_capytaine/blueROV2Heavy_stl/BlueROV2Heavy-Iso.jpg)
+
+*Photograph courtesy of Blue Robotics, reproduced from Fig. 2 in Skaldebø et al. (2023). [Paper](https://doi.org/10.1109/ICMA57826.2023.10215600)*
+
 Author: Thor I. Fossen
 
 ## Guides for new users
@@ -133,6 +139,7 @@ python main.py --list
 python main.py testShip_csv
 python main.py LAUV_marie_csv
 python main.py blueROV2_stl
+python main.py blueROV2Heavy_stl
 python main.py otter_55kg_csv
 python main.py otter_80kg_csv
 python main.py surveyUSV_csv
@@ -190,6 +197,7 @@ matlab/                         Two public plotting functions
 vessels_capytaine/
   LAUV_marie_csv/
   blueROV2_stl/
+  blueROV2Heavy_stl/
   otter_55kg_csv/
   otter_80kg_csv/
   surveyUSV_csv/
