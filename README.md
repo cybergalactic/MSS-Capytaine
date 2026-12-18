@@ -301,6 +301,10 @@ It uses saved results and does not rerun either hydrodynamic solver.
 
 See [How to configure a JSON file](How%20to%20configure%20the%20vessel%20JSON%20file.md) for the complete field reference, FSD origins and signs, CSV/MGF/GDF/STL selection, submerged depth, damping models with [equations and worked examples](How%20to%20configure%20the%20vessel%20JSON%20file.md#viscous-damping-equations-and-examples), and frequency limits. The solver always uses zero forward speed and the fixed 10-degree heading grid.
 
+### Panel size and the internal lid
+
+`max_panel_radius_m` is optional and means different things for generated and imported geometry. For CSV/MGF section meshes it subdivides large hull panels and, for a surface vessel, also sizes the internal waterplane lid. For a surface STL/GDF it sizes only the lid; the imported wetted-hull panels remain unchanged. A submerged body has no lid, so the field affects a generated CSV hull but has no effect on an imported STL/GDF. Start by omitting it for a new surface STL/GDF and refine the source file itself when the wetted hull is too coarse. The [panel-radius guide](How%20to%20configure%20the%20vessel%20JSON%20file.md#panel-radius-and-lid-resolution) gives the complete selection table and convergence procedure.
+
 ## Outputs
 
 Panel MAT and NPZ files store MSS FSD `vertices`, `faces`, and `coordinate_system = MSS_FSD`; MAT faces are one-based and NPZ faces are zero-based. These contain the full hull in body-fixed coordinates without the solver lid or submerged equilibrium-depth translation.

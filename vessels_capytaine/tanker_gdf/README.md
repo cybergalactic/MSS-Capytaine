@@ -2,7 +2,7 @@
 
 Run from the repository root with `python main.py tanker_gdf`.
 
-`geometry_file` selects the supplied `tanker.gdf`. Capytaine's native GDF loader expands its port/starboard symmetry to 4750 panels. No hull panels are generated or resampled. The existing internal waterplane lid is still generated for the surface-vessel solve.
+`geometry_file` selects the supplied `tanker.gdf`. Capytaine's native GDF loader expands its port/starboard symmetry to 4750 panels. No hull panels are generated or resampled. Capytaine generates an internal waterplane lid for the surface-vessel solve. The configuration omits `max_panel_radius_m`, so the lid is sized from the wetted-hull mesh. Setting that field would change only the lid; changing the hull-panel resolution requires a refined source GDF.
 
 MSS FSD is always used. JSON centers, output panels, hydrodynamic results, and plots use x forward, y starboard, z down. Supply the original GDF unchanged; Python handles its native file convention and all solver-axis conversions internally.
 

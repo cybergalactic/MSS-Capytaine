@@ -12,7 +12,7 @@ python main.py supply_mgf
 
 Supply uses 36 positive finite frequencies from 0.1047198 to 3.141593 rad/s. Capytaine separately computes zero- and infinite-frequency radiation; infinity is stored at the MSS marker `10`, which is excluded from RAOs and finite-frequency integration.
 
-The mesh uses 24 contour samples and 70 longitudinal stations, followed by local triangle subdivision to a 0.75 m maximum panel radius. Subdivision preserves the hull surface and increases runtime and memory use. The panel-radius criterion does not establish BEM convergence; inspect resolution and convergence for your application.
+The mesh uses 24 contour samples and 70 longitudinal stations, followed by local triangle subdivision to a 0.75 m maximum panel radius. The same value sets the maximum panel radius of the internal waterplane lid. Subdivision preserves the hull surface and increases runtime and memory use. The panel-radius criterion does not establish BEM convergence; inspect resolution and convergence for your application.
 
 The included `supply.mat` has been regenerated with all 36 configured finite frequencies through 3.141593 rad/s, plus separately computed zero- and infinite-frequency radiation. The hull has 13,160 panels. Saved matrices and RAOs have been checked for matching grids, expected dimensions and finite values; this is an output-integrity check, not an experimental validation or mesh-convergence study.
 

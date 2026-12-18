@@ -215,7 +215,7 @@ Positive GM alone does not prove that zG has the correct sign. A vessel can rema
 
 `vessels_capytaine/testShip_csv/config.json` specifies the mesh resolution, mass, radii of gyration (or an inertia-matrix CSV), center of mass, and wave frequencies. The center of mass is also used as the rotation center, so all hydrodynamic matrices, forces, and motions are referenced to the CG. The solver always uses 19 wave directions from 0° to 180° in 10° increments; the MSS export workflow fixes these, so they are not configuration inputs. The limiting-frequency calculations assume infinite water depth, the default when `water_depth_m` is absent or `null`.
 
-Set `submerged` to `false` for a surface vessel. The solver then generates an internal waterplane lid to suppress artifacts at irregular frequencies. Set it to `true` for a submerged vehicle such as an AUV; no lid is generated.
+Set `submerged` to `false` for a surface vessel. The solver then generates an internal waterplane lid to suppress artifacts at irregular frequencies. Set it to `true` for a submerged vehicle such as an AUV; no lid is generated. The lid is a numerical solver aid, separate from the wetted-hull mesh, and is not included in the exported panel files or geometry preview. See [Panel radius and lid resolution](#panel-radius-and-lid-resolution) for the effect of `max_panel_radius_m`.
 
 A submerged case also requires `submergence_depth_m`, the positive-down depth of the body-fixed origin used as the fixed equilibrium position for the free-surface solve. The complete hull must remain below the free surface. It is not an average of hydrodynamic coefficients over a depth range. Each value therefore defines a separate Capytaine model: small values give stronger free-surface interaction and wave excitation, while increasing the value progressively reduces wave excitation and makes the radiation coefficients approach their deeply submerged limits. Large values such as 20 m or 100 m are accepted, but much of the first-order wave excitation may then be extremely small; long, low-frequency waves penetrate more deeply than short, high-frequency waves. This translation affects the added mass, radiation damping, and RAOs but is removed from the exported MSS CG, CB, and panel coordinates.
 
@@ -445,9 +445,20 @@ with positive total time constants in seconds, for example for this supply case:
 
 Keep `delta_zeta_345`. **Do not copy the percentage numbers into T_126.** Python rejects `kappa_126` with migration instructions before meshing/solving; MATLAB likewise rejects stale MAT damping metadata. Run `--update-damping` after editing the JSON. Submerged `T_1236` and `delta_zeta_45` are unchanged. This damping migration needs no additional JSON version or coordinate-system field. JSON coordinates remain MSS FSD; check the [coordinate conventions](#coordinates-mss-fsd) when migrating older files.
 
-## Optional local panel refinement
+## Panel radius and lid resolution
 
-For CSV/MGF section meshes, `max_panel_radius_m` optionally bisects large triangles on the existing hull surface. It changes panel resolution without moving hull points. Supply and S175 use 0.75 m, below one eighth of the shortest wavelength at 3.141593 rad/s in deep water. This is a resolution check, not proof of BEM convergence. The larger panel count increases runtime and memory use.
+`max_panel_radius_m` is optional. A panel's radius is the distance from its center to its farthest vertex; it is not the panel side length. A smaller value produces more panels and generally increases runtime and memory use. Its effect depends on the geometry format and whether the body is a surface vessel:
+
+| Geometry and body | Effect of `max_panel_radius_m` | Recommended starting point |
+| --- | --- | --- |
+| Surface STL or GDF | Sets the maximum radius of the generated internal waterplane-lid panels only. The imported wetted-hull panels are unchanged. | Omit it initially. Capytaine sizes the lid from the mean wetted-hull panel radius. Set it explicitly only when studying lid resolution. |
+| Surface CSV or MGF | Bisects large generated hull triangles without moving the hull surface and also sets the lid-panel radius. | Choose `samples_per_section` and `number_of_stations` first. Add a radius limit if large hull panels need subdivision. |
+| Submerged STL or GDF | Has no effect: the complete imported mesh is used and no lid is generated. | Omit it. Refine or remesh the source file to change hull resolution. |
+| Submerged CSV | Bisects large generated hull triangles. No lid is generated. | Choose the section and station sampling first, then add a radius limit if needed. |
+
+MGF import currently supports surface vessels only. For every imported STL or GDF, changing the wetted-hull resolution requires editing or remeshing the source geometry; `max_panel_radius_m` never resamples those hull panels.
+
+Supply and S175 use `0.75` m for their generated MGF hulls, below one eighth of the shortest wavelength at 3.141593 rad/s in deep water. This is a resolution heuristic, not proof of BEM convergence. Check Capytaine's mesh-resolution and reciprocity warnings, and repeat the calculation with a finer mesh before accepting the model. To isolate lid sensitivity for a surface STL or GDF, hold the hull mesh and frequency grid fixed and compare added mass, radiation damping and RAOs against a run with a smaller lid radius.
 
 The generated `vessel.main` contains properties used by MSS. JSON does not contain a copy of this structure. Unsupported ShipX hydrodynamic results are omitted, and unused `S`, `Lwl` and `demihullSpacing` are not exported.
 

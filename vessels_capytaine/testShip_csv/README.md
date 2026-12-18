@@ -24,7 +24,7 @@ for `-10 <= x <= 10` m and `0 <= z <= 2` m. The two parabolic factors produce a 
 
 [`offset_points.csv`](offset_points.csv) tabulates this equation at 11 longitudinal stations and five vertical levels. During mesh generation, each half-section is resampled uniformly in section arc length using 24 points. The sections are then interpolated to 60 longitudinal stations, mirrored to port and starboard, joined with triangular panels, and closed at the bow and stern. The current settings generate 2,774 vertices and 5,428 triangular hull panels.
 
-The wetted hull remains open at the design waterplane in the exported panel file. For the surface-vessel boundary-element calculation, Capytaine generates an internal waterplane lid to suppress irregular-frequency artifacts. This lid is a numerical solver aid and is not included in `generated_hull_panels.mat`.
+The wetted hull remains open at the design waterplane in the exported panel file. For the surface-vessel boundary-element calculation, Capytaine generates an internal waterplane lid to suppress irregular-frequency artifacts. This lid is a numerical solver aid and is not included in `generated_hull_panels.mat`. The configuration omits `max_panel_radius_m`, so Capytaine sizes the lid from the generated wetted-hull mesh. If that field is added, it subdivides large hull triangles and sets the lid-panel radius.
 
 ## Mass and hydrostatic assumptions
 

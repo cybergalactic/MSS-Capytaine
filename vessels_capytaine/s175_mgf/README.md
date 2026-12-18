@@ -12,7 +12,7 @@ python main.py s175_mgf
 
 S175 uses 36 positive finite frequencies from 0.1047198 to 3.141593 rad/s. Capytaine separately computes zero- and infinite-frequency radiation; infinity is stored at the MSS marker `10`, which is excluded from RAOs and finite-frequency integration.
 
-The mesh uses 22 contour samples and 180 longitudinal stations, followed by local triangle subdivision to a 0.75 m maximum panel radius. The more even panel spacing avoids excessive subdivision of long thin triangles. Native port-starboard reflection symmetry is enabled for the hull and internal lid. The full mirrored solver mesh is exported for plotting. The panel-radius criterion does not establish BEM convergence; inspect resolution and convergence for your application.
+The mesh uses 22 contour samples and 180 longitudinal stations, followed by local triangle subdivision to a 0.75 m maximum panel radius. The same value sets the maximum panel radius of the internal waterplane lid. The more even panel spacing avoids excessive subdivision of long thin triangles. Native port-starboard reflection symmetry is enabled for the hull and internal lid. The full mirrored solver mesh is exported for plotting. The panel-radius criterion does not establish BEM convergence; inspect resolution and convergence for your application.
 
 The full S175 solve is complete; `s175.mat` contains its first-order hydrodynamic data. Numerical consistency and MSS checks are recorded below.
 
