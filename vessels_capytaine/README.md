@@ -38,6 +38,8 @@ JSON contains geometry, loading, frequency, meshing and damping inputs. Derived 
 
 All public geometry and results use MSS FSD. MGF/GDF keep their native file conventions and are converted internally. See the [JSON guide](../How%20to%20configure%20the%20vessel%20JSON%20file.md).
 
+Each case defines `craft_CO_shift_m` from CG to the GNC origin and names that point in `craft_CO_description`. The supplied zero shifts put CO at CG.
+
 The MGF cases produce zero-speed data. The solver exports diagonal Capytaine mean drift in `vessel.drift`, included in all supplied vessel MAT files. The testShip case also includes a line plot of the signed coefficients at all 36 headings. Cross-frequency QTFs are not computed.
 
 MATLAB/Octave post-processing uses the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Damping settings are example inputs, checked for nonnegative additional viscous damping at that reference. See the [repository layout](../README.md#repository-layout) for the current vessel folders and output paths.

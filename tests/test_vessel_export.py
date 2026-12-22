@@ -19,6 +19,15 @@ class VesselExportTest(unittest.TestCase):
             with self.subTest(case=config_path.parent.name):
                 config = json.loads(config_path.read_text())
                 vessel = load_vessel(config_path.parent/config['output_filename'])
+                self.assertFalse(hasattr(vessel, 'CO'))
+                self.assertEqual(vessel.hydrodynamic_reference.item(), 'CG')
+                self.assertEqual(vessel.craft_CO_description.item(), config['craft_CO_description'])
+                shift = np.asarray(config['craft_CO_shift_m']).reshape(3, 1)
+                main = vessel.main.item()
+                np.testing.assert_array_equal(shift, np.zeros((3, 1)))
+                np.testing.assert_array_equal(vessel.craft_CO_shift_m, shift)
+                np.testing.assert_array_equal(vessel.r_bG, -shift)
+                np.testing.assert_array_equal(vessel.r_bB, (main.CB - main.CG).reshape(3, 1) - shift)
                 frequencies = np.asarray(vessel.freqs).ravel()
                 headings = np.asarray(vessel.headings).ravel()
                 for name in ('A', 'B', 'C'):
@@ -60,7 +69,8 @@ class VesselExportTest(unittest.TestCase):
                          zero_added_mass=2*np.eye(6), zero_radiation_damping=np.zeros((6, 6)),
                          infinite_added_mass=3*np.eye(6), infinite_radiation_damping=np.zeros((6, 6)),
                          T_126=np.array([10., 2., 3.]), delta_zeta_345=np.array([0., .1, 0.]),
-                         nonlinear_456=np.array([5., 0., 0.]))
+                         nonlinear_456=np.array([5., 0., 0.]),
+                         craft_CO_shift_m=(.25, -.25, .5), craft_CO_description='GNC point')
             vessel = loadmat(path, simplify_cells=True)['vessel']
             raw_vessel = loadmat(path)['vessel'][0,0]
             raw = raw_vessel['drift'][0,0]
@@ -75,9 +85,13 @@ class VesselExportTest(unittest.TestCase):
             self.assertNotIn(key, vessel)
         self.assertEqual(vessel['hydrodynamic_source'], 'Capytaine')
         self.assertEqual(vessel['hydrodynamic_reference'], 'CG')
-        self.assertEqual(vessel['CO'], 'CG')
-        np.testing.assert_array_equal(raw_vessel['r_bG'], [[0.], [0.], [0.]])
-        np.testing.assert_array_equal(raw_vessel['r_bB'], [[.5], [0.], [-1.]])
+        self.assertNotIn('CO', vessel)
+        self.assertEqual(vessel['craft_CO_description'], 'GNC point')
+        np.testing.assert_array_equal(raw_vessel['craft_CO_shift_m'], [[.25], [-.25], [.5]])
+        np.testing.assert_array_equal(raw_vessel['r_bG'], [[-.25], [.25], [-.5]])
+        np.testing.assert_array_equal(raw_vessel['r_bB'], [[.25], [.25], [-1.5]])
+        np.testing.assert_array_equal(vessel['MRB'], mass)
+        np.testing.assert_array_equal(vessel['C'][:, :, 0], stiffness)
         np.testing.assert_array_equal(vessel['main']['CG'], [1., 0., 2.])
         np.testing.assert_array_equal(vessel['main']['CB'], [1.5, 0., 1.])
         np.testing.assert_array_equal(vessel['powerBased']['nonlinear_456'], [5.,0.,0.])

@@ -36,7 +36,7 @@ python main.py blueROV2Heavy
 
 Table III of Skaldebø et al. (2023) supplies the nominal mass of 11.5 kg, the diagonal rigid-body inertia of 0.16 kg·m² on each axis, and the 20 mm vertical separation between CG and CB. The three gyration radii in `config.json` are 0.117953565 m, calculated as `sqrt(0.16/11.5)`. These inputs describe the paper's reference configuration and can be updated for a different payload or ballast arrangement.
 
-The prepared mesh gives the displaced volume and the position of CB. Its volume of 0.01158 m³ gives about 3.6 N of positive buoyancy at the configured seawater density. The nominal CG lies 20 mm below this CB. The exported matrices and moments use `vessel.CO = 'CG'`, with `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB` approximately `[0; 0; -0.02]` m. Capytaine's panel integration puts CB 0.019 mm aft and 19.986 mm above the nominal CG.
+The prepared mesh gives the displaced volume and the position of CB. Its volume of 0.01158 m³ gives about 3.6 N of positive buoyancy at the configured seawater density. The nominal CG lies 20 mm below this CB. `vessel.hydrodynamic_reference = 'CG'` identifies the reference for the matrices and moments. The supplied zero CO shift gives `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB` approximately `[0; 0; -0.02]` m. Capytaine's panel integration puts CB 0.019 mm aft and 19.986 mm above the nominal CG.
 
 ## Hydrodynamic data
 

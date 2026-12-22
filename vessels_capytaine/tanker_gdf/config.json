@@ -3,6 +3,8 @@
   "body_name": "tanker",
   "Lpp_m": 246.0,
   "output_filename": "tanker.mat",
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [
     3.93,
     0.0,

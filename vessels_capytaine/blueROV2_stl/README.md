@@ -18,7 +18,7 @@ The case writes `blueROV2.mat` beside `config.json`. The MATLAB/Octave viewers a
 
 ## Geometry and simulation origins
 
-`vessel.main.CG` and `vessel.main.CB` locate the two centers relative to the mesh origin in MSS FSD. The exported matrices and wave moments are referenced to CG. The file specifies `vessel.CO = 'CG'` and provides the restoring lever arms `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:)`. The MSS BlueROV2 model also subtracts the mesh-relative CG position from the mesh coordinates of the thrusters to form their moment arms.
+`vessel.main.CG` and `vessel.main.CB` locate the two centers relative to the mesh origin in MSS FSD. `vessel.hydrodynamic_reference = 'CG'` identifies the reference for the matrices and wave moments. The supplied `craft_CO_shift_m = [0, 0, 0]` gives `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:)`. The MSS BlueROV2 model also subtracts the mesh-relative CG position from the mesh coordinates of the thrusters to form their moment arms.
 
 For a screw transformation from CG to another simulation origin, use the vector from that origin to CG as the argument to `Hmtrx`. At CG, `Hmtrx(r_bG)` is the identity. When the target is the mesh origin, the argument is `vessel.main.CG(:)`.
 

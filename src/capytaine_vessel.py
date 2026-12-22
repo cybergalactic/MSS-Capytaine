@@ -177,12 +177,15 @@ def write_vessel(
     Lpp_m: float | None = None,
     nonlinear_456: np.ndarray | None = None,
     supporting_output_dir: Path | None = None,
+    *,
+    craft_CO_shift_m: tuple[float, float, float] = (0.0, 0.0, 0.0),
+    craft_CO_description: str = "",
 ) -> None:
     """Write zero-speed Capytaine results as an MSS vessel structure.
 
     Hydrodynamic quantities use MSS FSD axes and are referenced to CG.
-    The default simulation origin (CO) is CG. The exported r_bG and r_bB
-    are column vectors from CO to CG and CB, respectively.
+    The craft CO shift points from CG to the configured GNC origin (CO).
+    The exported r_bG and r_bB point from CO to CG and CB, respectively.
 
     The hydrodynamic frequency vector is
 
@@ -585,6 +588,7 @@ def write_vessel(
     # MSS vessel structure
     # ------------------------------------------------------------------
 
+    co_shift = np.asarray(craft_CO_shift_m, dtype=float).reshape(3, 1)
     vessel = {
         "main": main,
 
@@ -609,9 +613,10 @@ def write_vessel(
         "hydrodynamic_reference": "CG",
         "hydrodynamic_source": "Capytaine",
 
-        "CO": "CG",
-        "r_bG": np.zeros((3, 1)),
-        "r_bB": (cb - cg).reshape(3, 1),
+        "craft_CO_shift_m": co_shift,
+        "craft_CO_description": craft_CO_description,
+        "r_bG": -co_shift,
+        "r_bB": (cb - cg).reshape(3, 1) - co_shift,
 
         "powerBased": power_based,
 

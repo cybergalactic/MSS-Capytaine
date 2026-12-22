@@ -4,6 +4,8 @@
   "output_filename": "s175.mat",
   "draft_m": 9.5,
   "Lpp_m": 175.0,
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [
     -2.5474801,
     0.0,

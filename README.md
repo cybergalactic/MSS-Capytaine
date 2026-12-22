@@ -88,8 +88,9 @@ The exported `vessel` structure contains:
 | `C` | Hydrostatic restoring matrix |
 | `forceRAO` | First-order wave-excitation force RAOs |
 | `motionRAO` | First-order motion RAOs computed with potential damping `B` |
-| `hydrodynamic_reference` | Reference point for the hydrodynamic matrices and RAOs (`'CG'`) |
-| `CO` | Name of the default simulation origin (`'CG'`) |
+| `hydrodynamic_reference` | Reference point for `MRB`, `A`, `B`, `C`, RAOs and wave drift (`'CG'`) |
+| `craft_CO_shift_m` | 3×1 vector from CG to the configured GNC origin (CO) in FSD metres |
+| `craft_CO_description` | Physical description of the configured CO |
 | `r_bG`, `r_bB` | Column vectors from `CO` to CG and CB, respectively, in FSD metres |
 | `drift.w`, `drift.coeff{1:3}` | Finite-frequency, signed mean-drift coefficients for surge/sway/yaw per squared wave amplitude |
 | `freqs` | Coefficient frequency grid |
@@ -97,7 +98,7 @@ The exported `vessel` structure contains:
 | `velocities` | Vessel-speed grid, currently `[0]` |
 | `powerBased` | Inputs used by MATLAB to compute the constant power-based `Bv` |
 
-The exported default places `CO` at the center of gravity (CG). Thus `vessel.r_bG = [0; 0; 0]` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:)`. The positions in `vessel.main.CG` and `vessel.main.CB` are relative to the geometry origin. An MSS model that uses another origin must express its lever arms, matrices and loads at that point.
+Set `craft_CO_shift_m` and `craft_CO_description` in `config.json`. All supplied cases use a zero shift, placing CO at CG. The exporter saves `vessel.r_bG = -vessel.craft_CO_shift_m` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:) - vessel.craft_CO_shift_m`. `vessel.main.CG` and `vessel.main.CB` locate the centers from the geometry origin. When a controller uses a displaced CO, the equations at CG use the CG-relative lever arms and loads.
 
 For surface vessels, `vessel.main.CF` stores the center of flotation in the same geometry coordinates as `vessel.main.CG` and `vessel.main.CB`. Thus `x_F = CF(1) - CG(1)`. The hydrostatic restoring matrix is constructed as `G35 = G53 = -G33*x_F` and includes the corresponding `G33*x_F^2` contribution in `G55`.
 

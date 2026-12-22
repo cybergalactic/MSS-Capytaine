@@ -4,6 +4,8 @@
   "number_of_stations": 50,
   "body_name": "LAUV_marie",
   "output_filename": "LAUV_marie.mat",
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [
     -0.0,
     0.0,

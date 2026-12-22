@@ -185,6 +185,10 @@ def run(config_path: Path) -> Path:
     config_path = config_path.resolve()
     with config_path.open(encoding="utf-8") as stream:
         config = json.load(stream)
+    craft_CO_shift_m = _vector3(config.get("craft_CO_shift_m", (0.0, 0.0, 0.0)), "craft_CO_shift_m")
+    craft_CO_description = config.get("craft_CO_description", "")
+    if not isinstance(craft_CO_description, str):
+        raise ValueError("craft_CO_description must be a string")
     submerged = config.get("submerged")
     if not isinstance(submerged, bool):
         raise ValueError("submerged must be true or false")
@@ -717,6 +721,8 @@ def run(config_path: Path) -> Path:
         submerged=submerged,
         Lpp_m=lpp,
         supporting_output_dir=output_dir,
+        craft_CO_shift_m=craft_CO_shift_m,
+        craft_CO_description=craft_CO_description,
         **damping_parameters,
     )
 

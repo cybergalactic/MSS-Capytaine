@@ -4,6 +4,8 @@
   "output_filename": "supply.mat",
   "draft_m": 6.0,
   "Lpp_m": 82.8,
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [
     -5.3859196,
     0.0,

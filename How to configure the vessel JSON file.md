@@ -36,6 +36,8 @@ This complete example uses the synthetic testShip properties and a small frequen
   "geometry_file": "offset_points.csv",
   "body_name": "myVessel",
   "output_filename": "myVessel.mat",
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [0.0, 0.0, 1.0],
   "mass_kg": 141954.8,
   "R44_m": 2.4194,
@@ -69,6 +71,8 @@ This complete example uses the idealized LAUV Marie geometry and properties. Cop
   "number_of_stations": 50,
   "body_name": "mySubmergedVehicle",
   "output_filename": "mySubmergedVehicle.mat",
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [0, 0, 0.01],
   "mass_kg": 34.0,
   "R44_m": 0.053,
@@ -102,6 +106,8 @@ Use valid JSON: double quotes, lowercase `true`/`false`, no comments, and no tra
 | `body_name` | Case name; defaults to the configuration folder name. |
 | `output_filename` | Main `.mat` filename, written beside `config.json`; defaults to `<body_name>.mat`. |
 | `center_of_mass_m` | Required FSD `[x, y, z]`, relative to the geometry origin. Also the rotation center. |
+| `craft_CO_shift_m` | FSD `[x, y, z]` in metres from CG to the GNC origin (CO). Defaults to `[0, 0, 0]`. |
+| `craft_CO_description` | Optional text identifying the physical location of CO. |
 | `GM_T_m` | Optional independently known transverse GM in metres, used to check CG sign/origin before solving. Supplied for tanker and supply. |
 | `GM_T_tolerance_m` | Optional absolute tolerance for that check; default is the larger of 0.05 m and 2% of the reference GM. |
 | `mass_kg` | Required positive body mass. Compare it with displaced mass for equilibrium. |
@@ -121,6 +127,8 @@ Use valid JSON: double quotes, lowercase `true`/`false`, no comments, and no tra
 | `output_dir` | Supporting-output folder for hydrostatics, generated panels and plots; relative to the config, defaults to `results`. The main MAT file stays beside the JSON. |
 
 For GDF/STL cases, select the mesh filename and omit the section-sampling settings. For MGF, select the MGF filename, set positive `draft_m` and configure section sampling. MGF import currently supports surface vessels only. For a submerged case, set `submerged` to `true`, supply `submergence_depth_m`, and replace the damping object with the submerged form shown below. No user setting selects solver axes.
+
+The CO fields set the origin used to express the exported `vessel.r_bG` and `vessel.r_bB`. `vessel.hydrodynamic_reference = 'CG'` applies to the matrices, RAOs, and wave drift for any CO shift.
 
 ## 3. Run and inspect
 

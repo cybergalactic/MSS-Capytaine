@@ -6,6 +6,8 @@
   "body_name": "otter_55kg",
   "output_filename": "otter_55kg.mat",
   "Lpp_m": 2.0,
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [
     0.201,
     0.0,

@@ -3,6 +3,8 @@
   "body_name": "blueROV2",
   "output_filename": "blueROV2.mat",
   "Lpp_m": 0.457,
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [0.01863, 0.0, -0.00998],
   "mass_kg": 11.5,
   "R44_m": 0.12205,

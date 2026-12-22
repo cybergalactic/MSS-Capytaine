@@ -5,6 +5,8 @@
   "reflection_symmetry": true,
   "body_name": "surveyUSV",
   "output_filename": "surveyUSV.mat",
+  "craft_CO_shift_m": [0.0, 0.0, 0.0],
+  "craft_CO_description": "Center of gravity (CG)",
   "center_of_mass_m": [
     -0.9582,
     0.0,
