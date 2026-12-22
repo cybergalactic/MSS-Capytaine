@@ -4,7 +4,7 @@ Version **1.2** · [Repository layout](#repository-layout)
 
 MSS-Capytaine is a Python add-on for the [Marine Systems Simulator (MSS)](https://github.com/cybergalactic/MSS), maintained independently of the [Capytaine](https://capytaine.org/) project. It uses the Capytaine boundary-element solver to compute 6-DOF linear potential-flow hydrodynamics and exports the results as the standard MATLAB/Octave `vessel` structure used by MSS.
 
-The project provides an open-source hydrodynamic-data workflow for MSS users without access to the commercial potential-flow solvers. Capytaine performs the boundary-element calculations; this repository includes standalone MATLAB and GNU Octave result viewers. MSS provides model refinement and time-domain simulation after export.
+The project provides an open-source hydrodynamic-data workflow for MSS users without access to commercial potential-flow solvers. Capytaine performs the boundary-element calculations, and this repository includes standalone MATLAB and GNU Octave result viewers. Use MSS to test the export in a preliminary simulation, then build a craft-specific model and simulator.
 
 **License and use.** The original MSS-Capytaine code is available under the [MIT License](LICENSE), including for commercial use. See [License](#license) for the Capytaine adaptation.
 
@@ -27,21 +27,7 @@ Supply your own hull geometry through any of four input formats:
 
 MGF, GDF and STL supply geometry, not precomputed added mass, damping or wave-force results. Capytaine computes these results without requiring a commercial ShipX or WAMIT solver.
 
-The [catalogue](vessels_capytaine/README.md) includes CSV examples [testShip](vessels_capytaine/testShip_csv), [LAUV_marie](vessels_capytaine/LAUV_marie_csv), and approximate Otter twin-hull cases at [55 kg](vessels_capytaine/otter_55kg_csv) and [80 kg](vessels_capytaine/otter_80kg_csv), the public [Wigley STL](vessels_capytaine/wigley_stl), the MGF [supply vessel](vessels_capytaine/supply_mgf) and [S175](vessels_capytaine/s175_mgf), and the WAMIT [tanker](vessels_capytaine/tanker_gdf). These demonstrate the workflow; geometry, physical properties and numerical convergence still require validation.
-
-The [surveyUSV](vessels_capytaine/surveyUSV_csv) case is a generic 9 m shallow-V monohull for a zero-speed, six-degree-of-freedom roll-stabilization study.
-
-The standard six-thruster BlueROV2 is available as an open-frame STL case at 1 m submergence. It includes the source geometry, a prepared panel mesh, and the generated MSS vessel data. [BlueROV2 case](vessels_capytaine/blueROV2_stl/)
-
-![BlueROV2 open-frame underwater vehicle](vessels_capytaine/blueROV2_stl/BlueROV2-Iso.png)
-
-*Photograph by Blue Robotics. [Media kit](https://bluerobotics.com/press/)*
-
-The eight-thruster BlueROV2 Heavy Configuration has its own STL mesh and Capytaine calculation at the same reference submergence. [BlueROV2 Heavy case](vessels_capytaine/blueROV2Heavy_stl/)
-
-![BlueROV2 Heavy Configuration with four outboard vertical thrusters](vessels_capytaine/blueROV2Heavy_stl/BlueROV2Heavy-Iso.jpg)
-
-*Photograph courtesy of Blue Robotics, reproduced from Fig. 2 in Skaldebø et al. (2023). [Paper](https://doi.org/10.1109/ICMA57826.2023.10215600)*
+The [vessel catalogue](vessels_capytaine/README.md) lists the supplied cases, their geometry formats, and links to the case files and documentation.
 
 Author: Thor I. Fossen
 
@@ -54,13 +40,11 @@ Author: Thor I. Fossen
 
 Each vessel has a folder `vessels_capytaine/<vessel>_<format>/` containing `config.json`, its geometry, a README and results after solving. The suffix identifies the geometry format. JSON centers, CSV points, STL vertices, full inertia matrices, exported panels and plots use **MSS FSD: x forward, y starboard, z down**. MGF/GDF files retain their standard conventions; Python handles conversion internally.
 
-1. Create a case using the [JSON guide](How%20to%20configure%20the%20vessel%20JSON%20file.md). If needed, generate the hull CSV using the [AI offset guide](How%20to%20generate%20offsets%20points%20using%20AI.md).
-2. Run `python main.py myVessel_csv`. Inspect accuracy warnings and check mesh convergence; refine CSV/MGF sampling or the source GDF/STL mesh as needed.
-3. Inspect the mesh and hydrodynamics with `plotVesselGeometry('myVessel')` and `plotVesselHydrodynamics('myVessel')` in MATLAB or GNU Octave.
-4. Copy `vessels_capytaine/myVessel_csv/myVessel.mat` to `MSS/HYDRO/vessels_capytaine/myVessel/`.
-5. Run MSS [SIMhydroVessel.m](https://github.com/cybergalactic/MSS/blob/master/CRAFT/SIMhydroVessel.m) to simulate the baseline model, then calibrate and validate it for the intended use.
+1. **Generate the vessel MAT-file.** Create a case using the [JSON guide](How%20to%20configure%20the%20vessel%20JSON%20file.md), then run `python main.py myVessel_csv`. Review solver warnings and check mesh convergence. Use `plotVesselGeometry('myVessel')` and `plotVesselHydrodynamics('myVessel')` to inspect the mesh and results.
+2. **Run preliminary tests in MSS.** Open the case's `config.json` or exported MAT-file in [`SIMhydroVessel`](https://github.com/cybergalactic/MSS/blob/master/CRAFT/SIMhydroVessel.m). Use **Plot hydrodynamics** or **Check MAT-file** to inspect the data, then select **Run simulation** to test the baseline response with the generic `hydroVessel.m` equations.
+3. **Build a craft-specific model and simulator.** Use the checked MAT-file in your own `myVessel.m` and `SIMmyVessel.m`. Add the craft's propulsion, actuator dynamics and limits, and guidance, navigation, and control (GNC) for the intended application. Follow the [MSS build guide](https://github.com/cybergalactic/MSS/blob/master/DOCS/BUILD-YOUR-OWN-SIMULATOR.md).
 
-Damping inputs, including `nonlinear_456`, are stored in JSON and exported under `vessel.powerBased`. MATLAB/Octave computes `A_eq`, `B_eq` and the additional viscous damping `Bv` using the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Supply, S175 and tanker use roll damping-ratio increments of 0.1, 0.2 and 0.1 respectively. After a damping-only JSON edit, run `--update-damping` and copy the refreshed vessel MAT file to your simulation project. This preserves the frequency-dependent coefficients and RAOs and does not require another BEM solve.
+Damping inputs, including `nonlinear_456`, are stored in JSON and exported under `vessel.powerBased`. MATLAB/Octave computes `A_eq`, `B_eq` and the additional viscous damping `Bv` using the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Supply, S175 and tanker use roll damping-ratio increments of 0.1, 0.2 and 0.1 respectively. After a damping-only JSON edit, run `python main.py myVessel_csv --update-damping` and use the refreshed MAT-file in your simulator. The update preserves the frequency-dependent coefficients and RAOs and reuses the existing BEM solution.
 
 ### MSS model refinement and validation
 
