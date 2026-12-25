@@ -1,0 +1,26 @@
+{
+  "geometry_file": "offset_points.csv",
+  "samples_per_section": 17,
+  "reflection_symmetry": true,
+  "body_name": "remus100",
+  "output_filename": "remus100.mat",
+  "craft_CO_shift_m": [0, 0, -0.02],
+  "craft_CO_description": "Midships on the hull centerline",
+  "center_of_mass_m": [0, 0, 0.02],
+  "mass_kg": 31.9005,
+  "R44_m": 0.0606601,
+  "R55_m": 0.3637433,
+  "R66_m": 0.3637433,
+  "R46_m": 0.0,
+  "viscous_damping": {
+    "T_1236": [20, 20, 20, 1],
+    "delta_zeta_45": [0.3, 0.8],
+    "nonlinear_456": [0, 0, 0]
+  },
+  "submerged": true,
+  "submergence_depth_m": 2,
+  "water_density_kg_m3": 1025,
+  "gravity_m_s2": 9.8217848647,
+  "omega_rad_s": [0.2, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 9.5],
+  "output_dir": "results"
+}
