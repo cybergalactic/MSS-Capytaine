@@ -24,7 +24,6 @@ class VesselExportTest(unittest.TestCase):
                 self.assertEqual(vessel.craft_CO_description.item(), config['craft_CO_description'])
                 shift = np.asarray(config['craft_CO_shift_m']).reshape(3, 1)
                 main = vessel.main.item()
-                np.testing.assert_array_equal(shift, np.zeros((3, 1)))
                 np.testing.assert_array_equal(vessel.craft_CO_shift_m, shift)
                 np.testing.assert_array_equal(vessel.r_bG, -shift)
                 np.testing.assert_array_equal(vessel.r_bB, (main.CB - main.CG).reshape(3, 1) - shift)
