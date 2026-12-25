@@ -247,12 +247,12 @@ After running `main.py`, use Matplotlib to plot the saved MATLAB result:
 ```sh
 python plot_vessel_mat_file.py
 python plot_vessel_mat_file.py remus100.mat
-python plot_vessel_mat_file.py --heading 90 --show
+python plot_vessel_mat_file.py --heading 90
 ```
 
 With no filename, the script reads `vessels/testShip/testShip.mat`. For a filename such as `remus100.mat`, it checks the current directory first, then looks for a unique match in the catalogue. If several cases contain that filename, pass the path to the desired file.
 
-The script reads the saved coefficients and RAOs and writes figures to the case's `results/plots/` by default. It includes `mean_drift.png` when the MAT-file contains drift data. Coefficient plots show the infinite-frequency values as separate markers at the `10 rad/s` label. RAO plots use finite frequencies.
+The script opens the figures on screen and saves the PNGs in the case's `results/plots/` by default. Add `--no-show` for a save-only run. It includes `mean_drift.png` when the MAT-file contains drift data. Coefficient plots show the infinite-frequency values as separate markers at the `10 rad/s` label. RAO plots use finite frequencies.
 
 You can also pass a path explicitly or choose the output directory with `--output-dir`:
 
