@@ -9,7 +9,7 @@ import tempfile
 import numpy as np
 
 from src.stl_geometry import read_stl
-from vessels_capytaine.blueROV2_stl.prepare_mesh import (
+from vessels.blueROV2.prepare_mesh import (
     assembly_field,
     exterior_mesh,
     reflect_half,

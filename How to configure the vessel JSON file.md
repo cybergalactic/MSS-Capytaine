@@ -6,22 +6,22 @@ A case consists of a JSON configuration and geometry in CSV, MGF, GDF or STL for
 
 ## 1. Create a case folder
 
-Create `vessels_capytaine/myVessel_csv/` (or use the `_mgf`, `_gdf` or `_stl` format suffix), using letters, numbers, underscores, or hyphens for the folder name. Set `body_name` to `myVessel` and `output_filename` to `myVessel.mat`. The main MAT result is written beside `config.json`; supporting hydrostatics, panels and plots are stored under `output_dir`, which defaults to `results/`.
+Create `vessels/myVessel/`, using letters, numbers, underscores or hyphens for the folder name. Set `body_name` to `myVessel` and `output_filename` to `myVessel.mat`. The main MAT-file is written beside `config.json`. Supporting hydrostatics, panels and plots are stored under `output_dir`, which defaults to `results/`.
 
 Choose the closest starting point:
 
 | Case | Geometry | Configuration |
 | --- | --- | --- |
-| Surface vessel | CSV offsets | [testShip/config.json](vessels_capytaine/testShip_csv/config.json) |
-| Submerged vehicle | CSV offsets | [LAUV_marie/config.json](vessels_capytaine/LAUV_marie_csv/config.json) |
-| Rigid twin hull, approximate Otter | One CSV demi-hull plus centerline spacing | [55 kg](vessels_capytaine/otter_55kg_csv/config.json), [80 kg](vessels_capytaine/otter_80kg_csv/config.json) |
-| Existing hull panel mesh | WAMIT Geometric Data File (`.gdf`) | [tanker/config.json](vessels_capytaine/tanker_gdf/config.json) |
-| ShipX hull sections | VERES MGF (`.mgf`) | [supply/config.json](vessels_capytaine/supply_mgf/config.json) |
-| Existing triangle mesh | ASCII or binary STL (`.stl`) | [wigley/config.json](vessels_capytaine/wigley_stl/config.json) |
+| Surface vessel | CSV offsets | [testShip/config.json](vessels/testShip/config.json) |
+| Submerged vehicle | CSV offsets | [LAUV_marie/config.json](vessels/LAUV_marie/config.json) |
+| Rigid twin hull, approximate Otter | One CSV demi-hull plus centerline spacing | [55 kg](vessels/otter_55kg/config.json), [80 kg](vessels/otter_80kg/config.json) |
+| Existing hull panel mesh | WAMIT Geometric Data File (`.gdf`) | [tanker/config.json](vessels/tanker/config.json) |
+| ShipX hull sections | VERES MGF (`.mgf`) | [supply/config.json](vessels/supply/config.json) |
+| Existing triangle mesh | ASCII or binary STL (`.stl`) | [wigley/config.json](vessels/wigley/config.json) |
 
-Copy the selected configuration into the new folder as `config.json`. Place the geometry file there too. Keep `config.json` inside the vessel folder, inside its vessel-format folder. File paths inside JSON are relative to that folder; the command can be run from the repository root.
+Copy the selected configuration into the new case folder as `config.json`. Place the geometry file there and set `geometry_file` to its filename. Relative paths in the JSON start from the case folder. Run the command from the repository root.
 
-If you need a CSV, follow [How to generate offset points using AI](How%20to%20generate%20offsets%20points%20using%20AI.md). CSV is the native, free, open-source workflow. Catalogue folders use `<vessel>_csv`, `<vessel>_mgf`, `<vessel>_gdf` or `<vessel>_stl`. Commands accept that folder name or a unique JSON `body_name`. If a geometry file already exists in MGF, GDF or STL, skip AI offset generation.
+If you need a CSV, follow [How to generate offset points using AI](How%20to%20generate%20offsets%20points%20using%20AI.md). Run the case using its folder name or a unique JSON `body_name`. If you already have geometry in MGF, GDF or STL, set `geometry_file` to that file.
 
 ## 2. Choose the vessel type
 
@@ -29,7 +29,7 @@ Use one complete case below. Surface vessels and submerged vehicles use differen
 
 ### Case A: surface vessel
 
-This complete example uses the synthetic testShip properties and a small frequency grid. Copy its [offset CSV](vessels_capytaine/testShip_csv/offset_points.csv) into the same folder to try it. Replace geometry and physical properties when creating your own vessel; the example values are not general defaults.
+This complete example uses the synthetic testShip properties and a small frequency grid. Copy its [offset CSV](vessels/testShip/offset_points.csv) into the same folder to try it. Replace geometry and physical properties when creating your own vessel; the example values are not general defaults.
 
 ```json
 {
@@ -62,7 +62,7 @@ In this surface case, `T_126` specifies total velocity-decay time constants in s
 
 ### Case B: submerged vehicle
 
-This complete example uses the idealized LAUV Marie geometry and properties. Copy its [offset CSV](vessels_capytaine/LAUV_marie_csv/offset_points.csv) into a new `vessels_capytaine/mySubmergedVehicle_csv/` folder alongside this config. CG is 1 cm below the body origin in FSD. `submergence_depth_m` places that origin 1 m below the free surface without changing the body-fixed offsets.
+This complete example uses the idealized LAUV Marie geometry and properties. Copy its [offset CSV](vessels/LAUV_marie/offset_points.csv) into a new `vessels/mySubmergedVehicle/` folder alongside this config. CG is 1 cm below the body origin in FSD. `submergence_depth_m` places that origin 1 m below the free surface without changing the body-fixed offsets.
 
 ```json
 {
@@ -135,7 +135,7 @@ The CO fields set the origin used to express the exported `vessel.r_bG` and `ves
 From the repository root:
 
 ```sh
-python main.py myVessel_csv
+python main.py myVessel
 ```
 
 A direct path is also accepted: `python main.py path/to/config.json`. The results include `myVessel.mat`, `hydrostatics.json`, and the FSD panel files `generated_hull_panels.mat` and `generated_hull_panels.npz`.
@@ -166,7 +166,7 @@ For CSV, write the same `x_m,z_m,half_breadth_m` columns as for a monohull, but 
 
 The mesher first mirrors the local half-sections into one complete demi-hull, then places copies at y = ±spacing/2. It creates no connecting panels across the gap. Python and `plotVesselGeometry` both apply the spacing. CG and inertia in JSON always refer to the **whole vessel**, in the common FSD frame. Without the spacing field, the CSV continues to generate a single symmetric hull. The field is rejected for MGF, GDF and STL to avoid duplicating imported geometry. Spacing must exceed the demi-hull beam; touching or overlapping hulls are rejected.
 
-The Otter cases use [55 kg without added payload](vessels_capytaine/otter_55kg_csv/README.md) or [80 kg](vessels_capytaine/otter_80kg_csv/README.md), MSS's 55 kg vessel plus a 25 kg payload at the body origin. Their assumed contours are fitted to displacement, waterplane area and longitudinal balance; they are not measured Otter hull lines. Both use the same physical hull; the 55 kg case solves its changed static heave and trim. Its CSV, CG and full inertia are rotated into the level equilibrium FSD frame together. The READMEs explain waterline origins, loading transforms and validation limits.
+The Otter cases use [55 kg without added payload](vessels/otter_55kg/README.md) or [80 kg](vessels/otter_80kg/README.md), MSS's 55 kg vessel plus a 25 kg payload at the body origin. Their assumed contours are fitted to displacement, waterplane area and longitudinal balance; they are not measured Otter hull lines. Both use the same physical hull; the 55 kg case solves its changed static heave and trim. Its CSV, CG and full inertia are rotated into the level equilibrium FSD frame together. The READMEs explain waterline origins, loading transforms and validation limits.
 
 The MGF reader still supports a single monohull contour per station. ShipX/VERES supports multihulls, but this does not imply that every multihull MGF variant is handled by this importer. General asymmetric demi-hulls or different port/starboard hulls require complete panel geometry; the current heading mirroring also requires overall port/starboard symmetry.
 
@@ -189,7 +189,7 @@ Paths are relative to `config.json`. `samples_per_section` and `number_of_statio
 
 MGF contains full-height sections with heights relative to its baseline. `draft_m` is the design waterline height above that baseline; it is required because the geometry alone does not identify the loading condition. The importer preserves bulbous/flat-bottom contours and clips to an upright, untrimmed waterline. Dry stations are omitted. It does not import the entire `.shipx_ship` project archive; extract its MGF first. `supply.mgf` is already extracted in the example case.
 
-STL carries no standard unit or axis declaration. Prepare the file in metres and MSS FSD at the intended origin. No automatic guessing or scaling is performed by the reader. For a surface vessel, submerged points have positive z and the waterline is z = 0. Existing mesh quality still limits useful frequencies. The [Wigley example](vessels_capytaine/wigley_stl/README.md) records the public source, preparation changes and licence.
+STL carries no standard unit or axis declaration. Prepare the file in metres and MSS FSD at the intended origin. No automatic guessing or scaling is performed by the reader. For a surface vessel, submerged points have positive z and the waterline is z = 0. Existing mesh quality still limits useful frequencies. The [Wigley example](vessels/wigley/README.md) records the public source, preparation changes and licence.
 
 The older `offset_points_csv` field is still an alias for `geometry_file`; provide only one of these two fields.
 
@@ -209,7 +209,7 @@ For a surface vessel, the origin is at midships on the design waterline: positiv
 
 Offset CSV files contain `x_m,z_m,half_breadth_m`. Use FSD x and z and a nonnegative half breadth (distance to starboard). Rows within each station run from bottom to top, so z decreases; repeated z values represent flat bottom corners. Surface sections start at the centerline keel (z > 0) and end at the waterline (z = 0). Submerged sections run bottom to top with zero half breadth at both ends. Station groups may appear in any x order.
 
-MGF/GDF files retain their standard source-file conventions. Supply the original file in metres without manually changing signs. The GDF loader handles symmetry; the MGF reader clips sections using `draft_m`. Both convert coordinates internally. The JSON CG is always MSS FSD regardless of geometry format. Inspect a GDF with `plotVesselGeometry('tanker_gdf')`: the top subplot previews the source before solving, and the bottom displays saved solver panels when available. No MSS installation is needed. Both triangles and quadrilaterals are supported. See [the tanker case](vessels_capytaine/tanker_gdf/README.md) for the supplied mesh's length variants and load-condition notes.
+MGF/GDF files retain their standard source-file conventions. Supply the original file in metres without manually changing signs. The GDF loader handles symmetry; the MGF reader clips sections using `draft_m`. Both convert coordinates internally. The JSON CG is always MSS FSD regardless of geometry format. Inspect a GDF with `plotVesselGeometry('tanker')`: the top subplot previews the source before solving, and the bottom displays saved solver panels when available. No MSS installation is needed. Both triangles and quadrilaterals are supported. See [the tanker case](vessels/tanker/README.md) for the supplied mesh's length variants and load-condition notes.
 
 ### CG and transverse-stability consistency check
 
@@ -221,7 +221,7 @@ Positive GM alone does not prove that zG has the correct sign. A vessel can rema
 
 ## Frequencies, headings, and submerged depth
 
-`vessels_capytaine/testShip_csv/config.json` specifies the mesh resolution, mass, radii of gyration (or an inertia-matrix CSV), center of mass, and wave frequencies. The center of mass is also used as the rotation center, so all hydrodynamic matrices, forces, and motions are referenced to the CG. The solver always uses 19 wave directions from 0° to 180° in 10° increments; the MSS export workflow fixes these, so they are not configuration inputs. The limiting-frequency calculations assume infinite water depth, the default when `water_depth_m` is absent or `null`.
+`vessels/testShip/config.json` specifies the mesh resolution, mass, radii of gyration (or an inertia-matrix CSV), center of mass, and wave frequencies. The center of mass is also used as the rotation center, so all hydrodynamic matrices, forces, and motions are referenced to the CG. The solver always uses 19 wave directions from 0° to 180° in 10° increments; the MSS export workflow fixes these, so they are not configuration inputs. The limiting-frequency calculations assume infinite water depth, the default when `water_depth_m` is absent or `null`.
 
 Set `submerged` to `false` for a surface vessel. The solver then generates an internal waterplane lid to suppress artifacts at irregular frequencies. Set it to `true` for a submerged vehicle such as an AUV; no lid is generated. The lid is a numerical solver aid, separate from the wetted-hull mesh, and is not included in the exported panel files or geometry preview. See [Panel radius and lid resolution](#panel-radius-and-lid-resolution) for the effect of `max_panel_radius_m`.
 
@@ -432,7 +432,7 @@ The helper prints specified time constants beside T_max. Its returned vessel con
 After changing **only** damping settings, refresh an existing MAT file:
 
 ```sh
-python main.py supply_mgf --update-damping
+python main.py supply --update-damping
 ```
 
 This replaces damping metadata without a BEM solve, preserves the raw hydrodynamic arrays, and clears derived damping/model caches if present. It does not apply changes to geometry, mass, CG, inertia or the frequency grid; those require an appropriate new solve/export. Repeat MATLAB processing after the refresh. The Python-exported motion RAOs use potential damping only, so the damping settings do not change those saved RAOs.
@@ -480,10 +480,10 @@ Every new solve exports `vessel.drift.w` and `vessel.drift.coeff{j}` for Chapter
 
 The motion contribution uses the exported potential-flow RAOs. The MSS damping settings are separate from drift and the saved motion RAOs. Each mean-drift coefficient is a signed load per squared incident wave amplitude.
 
-The BlueROV2 case illustrates how local refinement of `omega_rad_s` reveals sign changes near lightly damped modes. See the frequency-grid choice and the limits on interpreting peak drift values in the [BlueROV2 case notes](vessels_capytaine/blueROV2_stl/README.md#frequency-grid-and-mean-drift).
+The BlueROV2 case illustrates how local refinement of `omega_rad_s` reveals sign changes near lightly damped modes. See the frequency-grid choice and the limits on interpreting peak drift values in the [BlueROV2 case notes](vessels/blueROV2/README.md#frequency-grid-and-mean-drift).
 
 The optional numeric `mean_drift_theta_step_deg` controls Kochin angular integration, defaults to 0.5 degrees, must be in (0,10], and must divide 360 exactly. No extra JSON field is required with the default. The solver compares the chosen grid against twice that spacing when the interval count is even, records the componentwise relative norm differences in `hydrostatics.json`, and warns above 2%. Finer angular sampling does not compensate for a coarse hull mesh. Check high-frequency behavior and convergence before using mean drift quantitatively. No negative coefficients are clipped or converted to magnitudes.
 
-A full `python main.py <case>` run is required to add drift to old files; `--update-damping` preserves existing hydrodynamics and cannot compute missing far-field data. For example, `python main.py testShip` generates the data, `python tests/check_mean_drift.py` checks the saved export, and `python plot_results.py` plots it. The drift figure has surge, sway and yaw panels, with one signed curve per heading over frequency. All 36 headings are shown; `--heading` selects only the first-order RAO plots. Plotting reads the saved MAT file and does not rerun BEM.
+A full `python main.py <case>` run is required to add drift to old files; `--update-damping` preserves existing hydrodynamics and cannot compute missing far-field data. For example, `python main.py testShip` generates the data, `python tests/check_mean_drift.py` checks the saved export, and `python plot_vessel_mat_file.py` plots it. The drift figure has surge, sway and yaw panels, with one signed curve per heading over frequency. All 36 headings are shown; `--heading` selects only the first-order RAO plots. Plotting reads the saved MAT file and does not rerun BEM.
 
 `plotVesselHydrodynamics('testShip')` displays a mean wave-drift figure immediately after the force RAOs and before added mass when the saved file contains `vessel.drift`. Its three panels plot signed surge, sway and yaw coefficients against frequency, with one line per heading and a shared legend. Units are N/m² for surge/sway and N m/m² for yaw.

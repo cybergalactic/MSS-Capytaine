@@ -1,20 +1,44 @@
 """Check the exported MSS contract without a hydrodynamic solve."""
+from contextlib import chdir
 from pathlib import Path
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.io import loadmat
 import xarray as xr
 
 from src.capytaine_vessel import DOFS, write_vessel
-from plot_results import coefficient, drift_data, load_vessel, rao_data
+from plot_vessel_mat_file import coefficient, drift_data, load_vessel, rao_data, resolve_result
 
 
 class VesselExportTest(unittest.TestCase):
+    def test_mat_filename_lookup_prefers_local_file_and_rejects_ambiguity(self):
+        with tempfile.TemporaryDirectory() as directory, chdir(directory):
+            catalogue = Path.cwd() / "vessels"
+            first = catalogue / "first" / "vessel.mat"
+            first.parent.mkdir(parents=True)
+            first.touch()
+            with patch("plot_vessel_mat_file.CATALOGUE", catalogue):
+                self.assertEqual(resolve_result("vessel.mat"), first)
+                with self.assertRaises(FileNotFoundError):
+                    resolve_result("./vessel.mat")
+
+                second = catalogue / "second" / "vessel.mat"
+                second.parent.mkdir()
+                second.touch()
+                with self.assertRaisesRegex(ValueError, "pass a full path"):
+                    resolve_result("vessel.mat")
+                self.assertEqual(resolve_result("vessels/first/vessel.mat"), first)
+
+                local = Path.cwd() / "vessel.mat"
+                local.touch()
+                self.assertEqual(resolve_result("vessel.mat"), local)
+
     def test_saved_catalogue_files_match_python_reader_contract(self):
-        catalogue = Path(__file__).resolve().parents[1]/'vessels_capytaine'
+        catalogue = Path(__file__).resolve().parents[1]/'vessels'
         for config_path in sorted(catalogue.glob('*/config.json')):
             with self.subTest(case=config_path.parent.name):
                 config = json.loads(config_path.read_text())

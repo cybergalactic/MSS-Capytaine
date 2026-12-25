@@ -3,7 +3,7 @@ function vessel = plotVesselHydrodynamics(vessel_name, omega_p)
 %
 % The vessel structure is loaded automatically from:
 %
-%   vessels_capytaine/<vessel_format>/<output_filename>
+%   vessels/<case>/<output_filename>
 %
 % The optional omega_p argument sets the frequency parameter in the
 % Pierson-Moskowitz weighting of Fossen (2025), Eq. (7), in rad/s (default 1.0).

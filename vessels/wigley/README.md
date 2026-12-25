@@ -3,14 +3,14 @@
 This case imports a prepared version of a public Wigley hull STL. The Wigley hull is an idealized benchmark hull, not a particular commercial ship.
 
 ```sh
-python main.py wigley_stl
+python main.py wigley
 ```
 
 Preview the source in MATLAB/Octave before solving:
 
 ```matlab
 addpath('/path/to/MSS-Capytaine/matlab')
-plotVesselGeometry('wigley_stl')
+plotVesselGeometry('wigley')
 ```
 
 The top subplot shows the source STL; the bottom shows saved Capytaine hull panels after solving, or a message before results are available. Both use FSD.
@@ -36,10 +36,10 @@ Unlike GDF and MGF, STL does not specify an axis convention or physical units. M
 After solving, inspect the FSD output. Both result viewers are standalone and need only this repository's `matlab/` directory on the MATLAB/Octave path:
 
 ```matlab
-plotVesselGeometry('wigley_stl')
-plotVesselHydrodynamics('wigley_stl');
+plotVesselGeometry('wigley')
+plotVesselHydrodynamics('wigley');
 ```
 
 ## Velocity-decay time constants
 
-`T_126 = [80, 8, 12]` seconds specifies total surge, sway and yaw damping targets. MATLAB displays the potential-flow T_max values and rejects infeasible requests; it does not clamp them. These are illustrative estimates, not measured Wigley damping coefficients. After damping-only edits, run `python main.py wigley_stl --update-damping` to refresh the MAT settings without solving again.
+`T_126 = [80, 8, 12]` seconds specifies total surge, sway and yaw damping targets. MATLAB displays the potential-flow T_max values and rejects infeasible requests; it does not clamp them. These are illustrative estimates, not measured Wigley damping coefficients. After damping-only edits, run `python main.py wigley --update-damping` to refresh the MAT settings without solving again.

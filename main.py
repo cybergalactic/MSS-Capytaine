@@ -2,13 +2,13 @@
 
 Examples (from the repository root):
     python main.py --list
-    python main.py testShip_csv
-    python main.py otter_80kg_csv
-    python main.py supply_mgf
-    python main.py tanker_gdf
-    python main.py wigley_stl
+    python main.py testShip
+    python main.py otter_80kg
+    python main.py supply
+    python main.py tanker
+    python main.py wigley
     python main.py path/to/config.json
-    python main.py supply_mgf --update-damping
+    python main.py supply --update-damping
 
 CSV/MGF sections generate panels; GDF/STL provide existing panels. JSON
 coordinates always use MSS FSD. See "How to configure the vessel JSON file.md".
@@ -24,7 +24,7 @@ from src.damping import refresh_damping
 
 
 ROOT = Path(__file__).resolve().parent
-CATALOGUE = ROOT / "vessels_capytaine"
+CATALOGUE = ROOT / "vessels"
 
 
 def _arguments() -> argparse.Namespace:
@@ -38,7 +38,7 @@ def _arguments() -> argparse.Namespace:
         default="testShip",
         help=(
             "catalogue folder, unique vessel name, or path to a JSON configuration "
-            "(default: testShip_csv)"
+            "(default: testShip)"
         ),
     )
     parser.add_argument(
@@ -49,7 +49,7 @@ def _arguments() -> argparse.Namespace:
     parser.add_argument(
         "--list",
         action="store_true",
-        help="list available vessel-format folders and exit",
+        help="list available vessel cases and exit",
     )
     return parser.parse_args()
 
@@ -67,6 +67,14 @@ def _config_path(case: str) -> Path:
         return matches[0]
     if len(matches) > 1:
         raise ValueError(f"Ambiguous vessel {case!r}; use its catalogue folder from --list")
+    if len(path.parts) == 1:
+        short_name, _, extension = case.rpartition("_")
+        legacy = CATALOGUE / short_name / "config.json"
+        if extension in {"csv", "gdf", "mgf", "stl"} and legacy.is_file():
+            config = json.loads(legacy.read_text())
+            geometry = Path(config.get("geometry_file") or "")
+            if geometry.suffix.lower() == f".{extension}":
+                return legacy
     raise FileNotFoundError(f"Unknown catalogue case {case!r}; use --list or a JSON path")
 
 

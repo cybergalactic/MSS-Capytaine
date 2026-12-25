@@ -1,6 +1,6 @@
 # MSS tanker GDF case
 
-Run from the repository root with `python main.py tanker_gdf`.
+Run from the repository root with `python main.py tanker`.
 
 `geometry_file` selects the supplied `tanker.gdf`. Capytaine's native GDF loader expands its port/starboard symmetry to 4750 panels. No hull panels are generated or resampled. Capytaine generates an internal waterplane lid for the surface-vessel solve. The configuration omits `max_panel_radius_m`, so the lid is sized from the wetted-hull mesh. Setting that field would change only the lid; changing the hull-panel resolution requires a refined source GDF.
 
@@ -12,12 +12,12 @@ Inspect the original geometry before solving through the unified FSD preview (no
 
 ```matlab
 addpath('/path/to/MSS-Capytaine/matlab')
-plotVesselGeometry('tanker_gdf')
+plotVesselGeometry('tanker')
 ```
 
 `plotVesselGeometry` shows the source in the top subplot without a solve or MSS installation. After solving, the same call shows the saved Capytaine hull panels in the bottom subplot too. Both use MSS FSD.
 
-Mass, radii of gyration, density and gravity follow the supplied MSS data. The 41 positive finite frequencies retain the MSS points through 1.8003 rad/s; higher finite frequencies were removed after the initial resolution warnings. Zero and the 10 rad/s marker for infinite frequency are added by the existing solver. The example damping inputs use `T_126 = [47.3, 3.4, 4.4]` seconds as total surge, sway and yaw velocity-decay time constants. Nonlinear angular damping uses `nonlinear_456 = [5, 0, 0]`. With the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s, T_max is approximately [50.2096, 3.64193, 4.84612] s. `delta_zeta_345 = [0, 0.1, 0]` adds 10% of critical damping in roll, with no extra viscous heave or pitch damping. After damping-only JSON edits, use `python main.py tanker_gdf --update-damping` without a BEM rerun. Volume, CB, GM, and dimensions are computed from the supplied geometry. See the [equations and migration instructions](../../How%20to%20configure%20the%20vessel%20JSON%20file.md#viscous-damping-equations-and-examples).
+Mass, radii of gyration, density and gravity follow the supplied MSS data. The 41 positive finite frequencies retain the MSS points through 1.8003 rad/s; higher finite frequencies were removed after the initial resolution warnings. Zero and the 10 rad/s marker for infinite frequency are added by the existing solver. The example damping inputs use `T_126 = [47.3, 3.4, 4.4]` seconds as total surge, sway and yaw velocity-decay time constants. Nonlinear angular damping uses `nonlinear_456 = [5, 0, 0]`. With the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s, T_max is approximately [50.2096, 3.64193, 4.84612] s. `delta_zeta_345 = [0, 0.1, 0]` adds 10% of critical damping in roll, with no extra viscous heave or pitch damping. After damping-only JSON edits, use `python main.py tanker --update-damping` without a BEM rerun. Volume, CB, GM, and dimensions are computed from the supplied geometry. See the [equations and migration instructions](../../How%20to%20configure%20the%20vessel%20JSON%20file.md#viscous-damping-equations-and-examples).
 
 ## Length and WAMIT validation
 

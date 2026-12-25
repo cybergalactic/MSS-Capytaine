@@ -24,7 +24,7 @@ Run from the repository root.
 
 ```sh
 python main.py remus100
-python plot_results.py vessels_capytaine/remus100_csv/remus100.mat
+python plot_vessel_mat_file.py remus100.mat
 ```
 
 The solver writes `remus100.mat` beside the config and saves the panel mesh

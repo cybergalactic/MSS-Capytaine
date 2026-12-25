@@ -12,7 +12,7 @@ Run `python tests/export_offset_csv_figure.py` to regenerate the offset-guide il
 python tests/compare_tanker_wamit.py
 ```
 
-This reads saved Capytaine and WAMIT results and does not run either solver. The default reference is in the sibling MSS checkout; use `--wamit path/to/tanker.mat` to select another file and `--max-omega` to reduce the finite band. See the [report](../vessels_capytaine/tanker_gdf/validation/README.md) and [script](compare_tanker_wamit.py). Comparison aligns MSS FSD axes, CG reference, zero speed and headings, with interpolation for rounded frequencies. Reported differences are relative norms, not pointwise error bounds or experimental validation.
+This reads saved Capytaine and WAMIT results and does not run either solver. The default reference is in the sibling MSS checkout; use `--wamit path/to/tanker.mat` to select another file and `--max-omega` to reduce the finite band. See the [report](../vessels/tanker/validation/README.md) and [script](compare_tanker_wamit.py). Comparison aligns MSS FSD axes, CG reference, zero speed and headings, with interpolation for rounded frequencies. Reported differences are relative norms, not pointwise error bounds or experimental validation.
 
 ## Python checks
 
@@ -44,7 +44,7 @@ The default Pierson–Moskowitz frequency parameter is **`omega_p = 1.0` rad/s**
 
 ## MGF geometry workflow
 
-MGF tests check geometry import, draft clipping, coordinates and hydrostatics. Supply and S175 are solved with `python main.py supply_mgf` and `python main.py s175_mgf`; no ShipX results, comparison scripts or commercial solver licences are needed. Full BEM solves are intentionally separate from the unit checks.
+MGF tests check geometry import, draft clipping, coordinates and hydrostatics. Supply and S175 are solved with `python main.py supply` and `python main.py s175`; no ShipX results, comparison scripts or commercial solver licences are needed. Full BEM solves are intentionally separate from the unit checks.
 
 Symmetry regression checks use a small hull to compare symmetric and expanded BEM radiation at zero, finite and infinite frequency, and diffraction at three headings. They also reject incompatible symmetry inputs before solving. These small checks do not run either full-size vessel.
 
@@ -55,7 +55,7 @@ Mean-drift tests check an analytic normalization case, agreement with the diagon
 ```sh
 python main.py testShip
 python tests/check_mean_drift.py
-python plot_results.py
+python plot_vessel_mat_file.py
 ```
 
 The saved-file checker verifies export consistency, not experimental accuracy or hull-mesh convergence. The saved testShip file passes its layout, finite-value and heading-symmetry checks at 25 finite frequencies and 36 headings. The 0.5°/1° Kochin grid comparison gives relative norm differences below 1e-12 for surge/sway and about 0.27% for yaw. The drift figure shows three signed line plots with one curve per heading. Plotting reads the saved MAT file without a BEM solve.

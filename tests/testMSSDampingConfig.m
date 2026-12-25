@@ -5,8 +5,13 @@ root = fileparts(fileparts(mfilename('fullpath')));
 originalPath = path;
 folder = tempname; mkdir(folder);
 cleanup = onCleanup(@() cleanupTest(folder,originalPath)); %#ok<NASGU>
-addpath(fullfile(fileparts(root),'MSS','CRAFT','utils_hydroVessel'));
-cases = dir(fullfile(root,'vessels_capytaine','*','config.json'));
+mss = fullfile(fileparts(root),'MSS');
+utils = fullfile(mss,'HYDRO','utils');
+if ~isfolder(utils)
+    utils = fullfile(mss,'CRAFT','utils_hydroVessel');
+end
+addpath(utils);
+cases = dir(fullfile(root,'vessels','*','config.json'));
 for i = 1:numel(cases)
     base = cases(i).folder;
     config = jsondecode(fileread(fullfile(base,'config.json')));

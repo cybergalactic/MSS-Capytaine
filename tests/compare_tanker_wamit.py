@@ -1,8 +1,8 @@
-"""Compare saved tanker_gdf results with MSS WAMIT without a solve.
+"""Compare saved tanker results with MSS WAMIT without a solve.
 
 Shift the WAMIT reference to the same CG in MSS FSD and compare added mass,
 radiation damping and complex force RAOs over overlapping finite frequencies.
-Write plots and error reports to vessels_capytaine/tanker_gdf/validation.
+Write plots and error reports to vessels/tanker/validation.
 The default reference is in the sibling MSS checkout; use --wamit to override.
 """
 from pathlib import Path
@@ -53,7 +53,7 @@ def main():
     args = parser.parse_args()
     if not np.isfinite(args.max_omega) or args.max_omega <= 0:
         parser.error('--max-omega must be positive and finite')
-    source = ROOT / 'vessels_capytaine/tanker_gdf/tanker.mat'
+    source = ROOT / 'vessels/tanker/tanker.mat'
     output = source.parent / 'validation'
     output.mkdir(exist_ok=True)
     c = loadmat(source, simplify_cells=True)['vessel']

@@ -16,7 +16,7 @@ Both JSON cases use total surge/sway/yaw targets `T_126 = [5, 0.5, 1]` s. The us
 
 ## 80 kg derivation
 
-This case demonstrates CSV demi-hull meshing for a rigid catamaran using the **MSS default 80 kg loading: 55 kg vessel plus a 25 kg point payload at the MSS body origin**. It is an idealized Otter-like underwater hull, not a measured or manufacturer-approved reconstruction. Its wave coefficients have not been validated against an Otter experiment or reference solver. The companion [55 kg case](../../vessels_capytaine/otter_55kg_csv/README.md) uses the same physical hull at a lower waterline, with no added payload. The names identify loading conditions, not different vessel designs.
+This case demonstrates CSV demi-hull meshing for a rigid catamaran using the **MSS default 80 kg loading: 55 kg vessel plus a 25 kg point payload at the MSS body origin**. It is an idealized Otter-like underwater hull, not a measured or manufacturer-approved reconstruction. Its wave coefficients have not been validated against an Otter experiment or reference solver. The companion [55 kg case](../../vessels/otter_55kg/README.md) uses the same physical hull at a lower waterline, with no added payload. The names identify loading conditions, not different vessel designs.
 
 ## Sources and assumptions
 
@@ -78,7 +78,7 @@ plotVesselGeometry('otter_80kg')
 Run from the repository root:
 
 ```sh
-python main.py otter_80kg_csv
+python main.py otter_80kg
 ```
 
 Then repeat the geometry plot to see the saved mesh below the source sections. Inspect mesh resolution, the two separate hulls, flotation and the internal free-surface lid; refine sampling and compare coefficients before relying on the results. Hydrodynamic plotting works without MSS on the MATLAB/Octave path:
@@ -112,7 +112,7 @@ See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md#
 
 ## 55 kg derivation
 
-This is the **MSS 55 kg base vessel with no added payload**. It is paired with [otter_80kg](../../vessels_capytaine/otter_80kg_csv/README.md), which adds a 25 kg point payload at the MSS body origin. Both use the same assumed physical demi-hull shape, not two independently resized hull designs.
+This is the **MSS 55 kg base vessel with no added payload**. It is paired with [otter_80kg](../../vessels/otter_80kg/README.md), which adds a 25 kg point payload at the MSS body origin. Both use the same assumed physical demi-hull shape, not two independently resized hull designs.
 
 The companion case README records the MSS dimensions, published sources, geometry assumptions and payload discussion. These are idealized Otter-like contours, not measured hull lines. Hasan and co-authors' 2023 paper reports 55 kg total, but does not establish the loading breakdown needed to reproduce its experiment exactly. This case uses MSS's own base-vessel CG and inertia.
 
@@ -137,7 +137,7 @@ Removing the payload changes the physical equilibrium trim. Relative to the unlo
 
 ## Preview and solve
 
-Both loads use the same **76-point finite frequency grid**, from 0.2 to 9.5 rad/s, retaining all 24 original samples. Spacing is 0.25 rad/s from 2 to 4.5 rad/s, 0.1 rad/s from 4.5 to 9 rad/s, and 0.05 rad/s from 7.5 to 8.5 rad/s to resolve the sharp features near 8 rad/s. See the companion [frequency-grid guidance](../../vessels_capytaine/otter_80kg_csv/README.md#preview-and-solve). Rerun results made with the previous grid. More frequency samples resolve features; mesh convergence must still establish their numerical reliability.
+Both loads use the same **76-point finite frequency grid**, from 0.2 to 9.5 rad/s, retaining all 24 original samples. Spacing is 0.25 rad/s from 2 to 4.5 rad/s, 0.1 rad/s from 4.5 to 9 rad/s, and 0.05 rad/s from 7.5 to 8.5 rad/s to resolve the sharp features near 8 rad/s. See the companion [frequency-grid guidance](../../vessels/otter_80kg/README.md#preview-and-solve). Rerun results made with the previous grid. More frequency samples resolve features; mesh convergence must still establish their numerical reliability.
 
 ```matlab
 addpath('/path/to/MSS-Capytaine/matlab')
@@ -147,7 +147,7 @@ plotVesselGeometry('otter_55kg')
 Run from the repository root:
 
 ```sh
-python main.py otter_55kg_csv
+python main.py otter_55kg
 ```
 
 Then repeat the geometry plot to compare source sections with saved panels. Use `plotVesselHydrodynamics('otter_55kg')` with the MSS-Capytaine MATLAB directory on the path. The output is `otter_55kg.mat`; the 80 kg case writes a separate file.

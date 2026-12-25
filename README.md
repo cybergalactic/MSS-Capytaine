@@ -27,7 +27,7 @@ Supply your own hull geometry through any of four input formats:
 
 MGF, GDF and STL supply geometry, not precomputed added mass, damping or wave-force results. Capytaine computes these results without requiring a commercial ShipX or WAMIT solver.
 
-The [vessel catalogue](vessels_capytaine/README.md) lists the supplied cases, their geometry formats, and links to the case files and documentation.
+The [vessel catalogue](vessels/README.md) lists the supplied cases, their geometry formats, and links to the case files and documentation.
 
 Author: Thor I. Fossen
 
@@ -38,13 +38,13 @@ Author: Thor I. Fossen
 
 ## MSS Toolbox Integration
 
-Each vessel has a folder `vessels_capytaine/<vessel>_<format>/` containing `config.json`, its geometry, a README and results after solving. The suffix identifies the geometry format. JSON centers, CSV points, STL vertices, full inertia matrices, exported panels and plots use **MSS FSD: x forward, y starboard, z down**. MGF/GDF files retain their standard conventions; Python handles conversion internally.
+Each case has a folder `vessels/<case>/` containing `config.json`, its geometry, a README and results after solving. The configuration's `geometry_file` names the source geometry. JSON centers, CSV points, STL vertices, full inertia matrices, exported panels and plots use **MSS FSD: x forward, y starboard, z down**. Python converts MGF and GDF files from their native conventions.
 
-1. **Generate the vessel MAT-file.** Create a case using the [JSON guide](How%20to%20configure%20the%20vessel%20JSON%20file.md), then run `python main.py myVessel_csv`. Review solver warnings and check mesh convergence. Use `plotVesselGeometry('myVessel')` and `plotVesselHydrodynamics('myVessel')` to inspect the mesh and results.
+1. **Generate the vessel MAT-file.** Create a case using the [JSON guide](How%20to%20configure%20the%20vessel%20JSON%20file.md), then run `python main.py myVessel`. Review solver warnings and check mesh convergence. Use `plotVesselGeometry('myVessel')` and `plotVesselHydrodynamics('myVessel')` to inspect the mesh and results.
 2. **Run preliminary tests in MSS.** Open the case's `config.json` or exported MAT-file in [`SIMhydroVessel`](https://github.com/cybergalactic/MSS/blob/master/CRAFT/SIMhydroVessel.m). Use **Plot hydrodynamics** or **Check MAT-file** to inspect the data, then select **Run simulation** to test the baseline response with the generic `hydroVessel.m` equations.
 3. **Build a craft-specific model and simulator.** Use the checked MAT-file in your own `myVessel.m` and `SIMmyVessel.m`. Add the craft's propulsion, actuator dynamics and limits, and guidance, navigation, and control (GNC) for the intended application. Follow the [MSS build guide](https://github.com/cybergalactic/MSS/blob/master/DOCS/BUILD-YOUR-OWN-SIMULATOR.md).
 
-Damping inputs, including `nonlinear_456`, are stored in JSON and exported under `vessel.powerBased`. MATLAB/Octave computes `A_eq`, `B_eq` and the additional viscous damping `Bv` using the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Supply, S175 and tanker use roll damping-ratio increments of 0.1, 0.2 and 0.1 respectively. After a damping-only JSON edit, run `python main.py myVessel_csv --update-damping` and use the refreshed MAT-file in your simulator. The update preserves the frequency-dependent coefficients and RAOs and reuses the existing BEM solution.
+Damping inputs, including `nonlinear_456`, are stored in JSON and exported under `vessel.powerBased`. MATLAB/Octave computes `A_eq`, `B_eq` and the additional viscous damping `Bv` using the Pierson–Moskowitz weighting from Fossen (2025), Eq. (7), with `omega_p = 1.0` rad/s by default. Supply, S175 and tanker use roll damping-ratio increments of 0.1, 0.2 and 0.1 respectively. After a damping-only JSON edit, run `python main.py myVessel --update-damping` and use the refreshed MAT-file in your simulator. The update preserves the frequency-dependent coefficients and RAOs and reuses the existing BEM solution.
 
 ### MSS model refinement and validation
 
@@ -115,24 +115,24 @@ Run the default surface-vessel calculation from the repository root:
 python main.py
 ```
 
-`main.py` reads `vessels_capytaine/testShip_csv/config.json` and writes the main result to `vessels_capytaine/testShip_csv/testShip.mat`, beside the JSON. Supporting hydrostatics, generated panels and plots are stored under `results/`.
+`main.py` reads `vessels/testShip/config.json` and writes the main result to `vessels/testShip/testShip.mat`, beside the JSON. Supporting hydrostatics, generated panels and plots are stored under `results/`.
 
-List or select vessel-format catalogue folders (unique short names also work):
+Use `--list` to see the catalogue cases. Run a case by name with `python main.py`:
 
 ```sh
 python main.py --list
-python main.py testShip_csv
-python main.py LAUV_marie_csv
-python main.py remus100_csv
-python main.py blueROV2_stl
-python main.py blueROV2Heavy_stl
-python main.py otter_55kg_csv
-python main.py otter_80kg_csv
-python main.py surveyUSV_csv
-python main.py supply_mgf
-python main.py s175_mgf
-python main.py tanker_gdf
-python main.py wigley_stl
+python main.py testShip
+python main.py LAUV_marie
+python main.py remus100
+python main.py blueROV2
+python main.py blueROV2Heavy
+python main.py otter_55kg
+python main.py otter_80kg
+python main.py surveyUSV
+python main.py supply
+python main.py s175
+python main.py tanker
+python main.py wigley
 ```
 
 A direct path to another configuration is also accepted:
@@ -147,7 +147,7 @@ Run the submerged LAUV Marie case with:
 python main.py LAUV_marie
 ```
 
-This writes `vessels_capytaine/LAUV_marie_csv/LAUV_marie.mat`. The case uses NTNU's published 2.15 m length and 34 kg mass for Marie, the published 0.15 m OceanScan LAUV-family diameter, and a documented idealized tapered-cylinder hull. Its finite-frequency grid extends to 9.5 rad/s; 10 rad/s remains the plotting location for the separately computed infinite-frequency result.
+This writes `vessels/LAUV_marie/LAUV_marie.mat`. The case uses NTNU's published 2.15 m length and 34 kg mass for Marie, the published 0.15 m OceanScan LAUV-family diameter, and a documented idealized tapered-cylinder hull. Its finite-frequency grid extends to 9.5 rad/s; 10 rad/s remains the plotting location for the separately computed infinite-frequency result.
 
 To inspect either result, add the MSS-Capytaine MATLAB directory to the MATLAB or GNU Octave path. The result viewers automatically locate and load the generated vessel data.
 
@@ -171,8 +171,8 @@ plotVesselHydrodynamics('LAUV_marie');
 ## Repository layout
 
 ```text
-main.py                         Run a case; --list shows vessel-format folders
-plot_results.py                 Plot saved MSS results
+main.py                         Run a case or list the catalogue with --list
+plot_vessel_mat_file.py         Plot hydrodynamics from a saved MSS vessel MAT-file
 src/                            Geometry readers, mesh generation and solver
 tests/                          Checks and numerical comparisons
   compare_tanker_wamit.py       Compare saved tanker results with MSS WAMIT
@@ -180,25 +180,25 @@ matlab/                         Two public plotting functions
   plotVesselGeometry.m          Source geometry and saved Capytaine mesh
   plotVesselHydrodynamics.m     Saved hydrodynamic results (standalone)
   private/                      Internal source/mesh readers and catalogue lookup
-vessels_capytaine/
-  LAUV_marie_csv/
-  remus100_csv/
-  blueROV2_stl/
-  blueROV2Heavy_stl/
-  otter_55kg_csv/
-  otter_80kg_csv/
-  surveyUSV_csv/
-  testShip_csv/
-  supply_mgf/
-  s175_mgf/
-  tanker_gdf/
-  wigley_stl/
+vessels/
+  LAUV_marie/
+  remus100/
+  blueROV2/
+  blueROV2Heavy/
+  otter_55kg/
+  otter_80kg/
+  surveyUSV/
+  testShip/
+  supply/
+  s175/
+  tanker/
+  wigley/
 ```
 
 Each vessel directory contains `config.json`, the geometry file, a README and the main `<vessel>.mat` result. Supporting output stays in `results/` (or the configured `output_dir`):
 
 ```text
-supply_mgf/
+supply/
   config.json
   supply.mgf
   supply.mat
@@ -225,10 +225,10 @@ Add only `matlab/` to the path; its `private/` support functions are found autom
 
 ```matlab
 addpath('/path/to/MSS-Capytaine/matlab')
-plotVesselGeometry('testShip_csv')
-plotVesselGeometry('supply_mgf')
-plotVesselGeometry('tanker_gdf')
-plotVesselGeometry('wigley_stl')
+plotVesselGeometry('testShip')
+plotVesselGeometry('supply')
+plotVesselGeometry('tanker')
+plotVesselGeometry('wigley')
 ```
 
 The top subplot needs no solve, result file, Python process or MSS installation. CSV/MGF display hull sections (MGF highlights the wetted portions); GDF/STL display source panels. The JSON CG is marked in red. The bottom subplot reads `generated_hull_panels.mat` from the configured `output_dir` (default `results/`) and shows the saved hull panels, without the internal solver lid. It uses the saved vessel CG when available. Before solving it displays a message instead. After editing geometry or meshing settings, rerun Python to refresh the saved mesh; plotting itself never generates or updates it. A unique vessel name or a JSON path also works. When an extension is missing, the reader identifies the file contents.
@@ -245,20 +245,23 @@ exportGeometryPreview()
 After running `main.py`, use Matplotlib to plot the saved MATLAB result:
 
 ```sh
-python plot_results.py
-python plot_results.py --heading 90 --show
+python plot_vessel_mat_file.py
+python plot_vessel_mat_file.py remus100.mat
+python plot_vessel_mat_file.py --heading 90 --show
 ```
 
-The script reads `vessels_capytaine/testShip_csv/testShip.mat` and saves the coefficient and RAO figures, plus `mean_drift.png` when drift data are present, in `vessels_capytaine/testShip_csv/results/plots/`. It does not rerun the hydrodynamics or change the result file. The coefficient plots show the infinite-frequency values as separate markers at the `10 rad/s` label; RAO plots use only finite frequencies.
+With no filename, the script reads `vessels/testShip/testShip.mat`. For a filename such as `remus100.mat`, it checks the current directory first, then looks for a unique match in the catalogue. If several cases contain that filename, pass the path to the desired file.
 
-To plot `LAUV_marie`, pass its result file explicitly:
+The script reads the saved coefficients and RAOs and writes figures to the case's `results/plots/` by default. It includes `mean_drift.png` when the MAT-file contains drift data. Coefficient plots show the infinite-frequency values as separate markers at the `10 rad/s` label. RAO plots use finite frequencies.
+
+You can also pass a path explicitly or choose the output directory with `--output-dir`:
 
 ```sh
-python plot_results.py vessels_capytaine/LAUV_marie_csv/LAUV_marie.mat
-python plot_results.py vessels_capytaine/LAUV_marie_csv/LAUV_marie.mat --heading 90
+python plot_vessel_mat_file.py vessels/LAUV_marie/LAUV_marie.mat
+python plot_vessel_mat_file.py vessels/LAUV_marie/LAUV_marie.mat --heading 90
 ```
 
-These figures are saved in `vessels_capytaine/LAUV_marie_csv/results/plots/`. All six RAO panels use the same frequency limits. At symmetry headings such as 0° and 180°, the sway, roll, and yaw responses are identically zero for a port-starboard symmetric body; their phase is undefined and is labeled as such instead of being plotted on an arbitrary autoscaled frequency axis.
+These figures are saved in `vessels/LAUV_marie/results/plots/`. All six RAO panels use the same frequency limits. At symmetry headings such as 0° and 180°, the sway, roll, and yaw responses are identically zero for a port-starboard symmetric body; their phase is undefined and is labeled as such instead of being plotted on an arbitrary autoscaled frequency axis.
 
 RAO phase figures use the principal interval from -180° to 180°. This maps equivalent 0° and 360° values to the same phase and removes artificial two-pi jumps. Curves are broken at genuine 180° phase reversals, and phase is hidden where the RAO magnitude is negligible, since phase is undefined at a zero response.
 
@@ -266,7 +269,7 @@ RAO phase figures use the principal interval from -180° to 180°. This maps equ
 
 **WAMIT is the reference benchmark for the project's 3D potential-flow comparison.** WAMIT and Capytaine both solve three-dimensional radiation and diffraction problems using boundary-element methods. Comparing the same tanker geometry and loading condition provides a direct check of the BEM results and the conversion to MSS conventions.
 
-The [tanker GDF comparison](vessels_capytaine/tanker_gdf/validation/README.md) compares existing Capytaine and MSS WAMIT results at the same CG in MSS FSD, including added mass, radiation damping, and complex force RAOs. Overlay plots and error tables cover 40 finite samples over 0.0424–1.8003 rad/s:
+The [tanker GDF comparison](vessels/tanker/validation/README.md) compares existing Capytaine and MSS WAMIT results at the same CG in MSS FSD, including added mass, radiation damping, and complex force RAOs. Overlay plots and error tables cover 40 finite samples over 0.0424–1.8003 rad/s:
 
 | Compared quantity | Relative norm differences across the six DOFs |
 | --- | ---: |
@@ -296,7 +299,7 @@ See [How to configure a JSON file](How%20to%20configure%20the%20vessel%20JSON%20
 
 Panel MAT and NPZ files store MSS FSD `vertices`, `faces`, and `coordinate_system = MSS_FSD`; MAT faces are one-based and NPZ faces are zero-based. These contain the full hull in body-fixed coordinates without the solver lid or submerged equilibrium-depth translation.
 
-`vessels_capytaine/testShip_csv/testShip.mat` contains `MRB`, `A`, `B`, `C`, the power-based damping inputs, force and motion RAOs, frequencies, and headings in MSS forward-starboard-down axes at the center of gravity. For a surface vessel, the hydrostatic restoring matrix `C` is confined to the heave, roll, and pitch block. For a fully submerged vehicle, heave waterplane stiffness is zero; `LAUV_marie` has restoring stiffness only in roll and pitch from its assumed vertical CG–CB separation. The exported `vessel.main` structure records the `submerged` flag and nominal `submergenceDepth` used by the free-surface solve.
+`vessels/testShip/testShip.mat` contains `MRB`, `A`, `B`, `C`, the power-based damping inputs, force and motion RAOs, frequencies, and headings in MSS forward-starboard-down axes at the center of gravity. For a surface vessel, the hydrostatic restoring matrix `C` is confined to the heave, roll, and pitch block. For a fully submerged vehicle, heave waterplane stiffness is zero; `LAUV_marie` has restoring stiffness only in roll and pitch from its assumed vertical CG–CB separation. The exported `vessel.main` structure records the `submerged` flag and nominal `submergenceDepth` used by the free-surface solve.
 
 The coefficient frequency grid includes zero frequency and the infinite-frequency radiation solution, labeled `10 rad/s`. The force and motion RAOs use only the positive finite frequencies below `10 rad/s`. The fixed 19 headings from 0° to 180° in 10° increments are mirrored to the full 36-heading set from 0° to 350° required by MSS.
 
@@ -317,7 +320,7 @@ The results directory also contains `hydrostatics.json` and the generated hull p
 
 Use the total vessel mass, combined CG and full-vessel inertia. Both hulls share the same six rigid-body motions, and the panel solve includes their hydrodynamic interaction. Inspect mesh resolution and the internal lid; the open-water gap must remain fluid and must not be covered by artificial hull or lid panels.
 
-The Otter examples use the same assumed physical hull at [55 kg](vessels_capytaine/otter_55kg_csv) and [80 kg](vessels_capytaine/otter_80kg_csv) (MSS's 55 kg vessel plus 25 kg payload). Each has its own waterline, equilibrium attitude, CG and full inertia. The 55 kg case finds its changed static heave and trim on the same hull. These are not measured Otter lines or validated wave models. Preview them with `plotVesselGeometry('otter_55kg')` and `plotVesselGeometry('otter_80kg')` before solving.
+The Otter examples use the same assumed physical hull at [55 kg](vessels/otter_55kg) and [80 kg](vessels/otter_80kg) (MSS's 55 kg vessel plus 25 kg payload). Each has its own waterline, equilibrium attitude, CG and full inertia. The 55 kg case finds its changed static heave and trim on the same hull. These are not measured Otter lines or validated wave models. Preview them with `plotVesselGeometry('otter_55kg')` and `plotVesselGeometry('otter_80kg')` before solving.
 
 Asymmetric demi-hulls need complete GDF/STL geometry, with overall port/starboard symmetry for the current heading mirroring. See the [geometry guide](How%20to%20configure%20the%20vessel%20JSON%20file.md#twin-hulls-and-catamarans).
 
@@ -328,7 +331,7 @@ JSON stores linear damping inputs and `nonlinear_456` roll/pitch/yaw multipliers
 After editing only damping inputs, update the saved MAT metadata without BEM:
 
 ```sh
-python main.py supply_mgf --update-damping
+python main.py supply --update-damping
 ```
 
 Then call `vessel = plotVesselHydrodynamics('supply')` to obtain the processed model and plots. The local helper checks all requested damping targets against their potential-flow maxima and applies the catalogue time constants without calling MSS. Geometry, mass and frequency changes still require the appropriate new solve/export.
@@ -358,12 +361,12 @@ Generate, check and plot a case with:
 ```sh
 python main.py testShip
 python tests/check_mean_drift.py
-python plot_results.py
+python plot_vessel_mat_file.py
 ```
 
 In MATLAB, `plotVesselHydrodynamics('testShip')` opens two tabbed windows: **Wave loads** contains the six force RAOs and a **Wave drift** tab; **Coefficients** contains **Added mass**, **Potential damping**, **Viscous lateral damping**, and **Viscous longitudinal damping** tabs. The vessel name appears in the window titles rather than the tab labels. GNU Octave uses separate figures. Mean drift is shown when `vessel.drift` is present and retains signed coefficients at every saved heading.
 
-The checker verifies the saved layout, finite grid and heading symmetry. `mean_drift.png` contains three line plots for surge, sway and yaw, with one signed coefficient curve for each of the 36 propagation headings. Solid lines represent 0°–170° and dashed lines 180°–350°; the legend identifies every heading. The RAO `--heading` selection does not limit this all-heading drift figure. Running `python plot_results.py` updates the figures from the saved MAT file without a BEM solve.
+The checker verifies the saved layout, finite grid and heading symmetry. `mean_drift.png` contains three line plots for surge, sway and yaw, with one signed coefficient curve for each of the 36 propagation headings. Solid lines represent 0°–170° and dashed lines 180°–350°; the legend identifies every heading. The RAO `--heading` selection does not limit this all-heading drift figure. Running `python plot_vessel_mat_file.py` updates the figures from the saved MAT file without a BEM solve.
 
 The saved testShip mean-drift export passes the layout, finite-value and heading-symmetry checks over 25 frequencies from 0.01 to 4.5 rad/s and 36 headings. Comparing 0.5° and 1° Kochin sampling gives relative norm differences below 1e-12 for surge/sway and about 0.27% for yaw. Unit checks cover normalization, radiation/motion combination, reference-point translation, fixed-cylinder BEM symmetry and angular resolution, and the complete MAT export/read path. These checks do not establish hull-mesh convergence or experimental accuracy.
 
@@ -406,8 +409,8 @@ CSV, MGF, GDF and STL are geometry inputs. Capytaine is the hydrodynamic solver 
 The supply and S175 MGF cases use 36 positive finite frequencies through 3.141593 rad/s, with zero- and infinite-frequency radiation computed separately by Capytaine. Local panel refinement limits the hull-panel radius to 0.75 m. Inspect panel resolution and convergence for your application.
 
 ```sh
-python main.py supply_mgf
-python main.py s175_mgf
+python main.py supply
+python main.py s175
 ```
 
 The supply MAT file has been regenerated on the extended grid with 13,160 hull panels. Its saved matrices and RAOs pass frequency, dimension and finite-value checks. S175 has also been solved with 15,684 hull panels. Its saved data pass the numerical consistency checks and a 60-second first-order simulation with the configured damping settings. This checks implementation consistency, not experimental agreement or mesh convergence. The included supply and S175 results also contain Capytaine mean-drift coefficients. ShipX coefficient tables, roll-tank damping and drift forces are not imported or appended; ShipX numerical comparisons and their reports have been removed.

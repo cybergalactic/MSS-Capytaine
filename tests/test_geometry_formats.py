@@ -49,10 +49,10 @@ class FormatsTest(unittest.TestCase):
                 refine_large_panels(vertices, faces, invalid)
 
     def test_missing_extensions(self):
-        for case in ('testShip_csv', 'supply_mgf',
-                     'tanker_gdf', 'wigley_stl'):
+        for case in ('testShip', 'supply',
+                     'tanker', 'wigley'):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
-                base = ROOT / 'vessels_capytaine' / case
+                base = ROOT / 'vessels' / case
                 c = json.loads((base / 'config.json').read_text())
                 source = base / c['geometry_file']
                 path = Path(directory) / 'hull_geometry'
@@ -65,8 +65,8 @@ class FormatsTest(unittest.TestCase):
                 np.testing.assert_array_equal(f, original_f)
 
     def test_folder_and_body_name_lookup(self):
-        for case in ('testShip_csv', 'tanker_gdf',
-                     'supply_mgf', 'wigley_stl'):
+        for case in ('testShip', 'tanker',
+                     'supply', 'wigley'):
             config = json.loads(_config_path(case).read_text())
             self.assertEqual(_config_path(case), _config_path(config['body_name']))
         self.assertEqual(_config_path('custom.json'), Path('custom.json'))
@@ -124,9 +124,9 @@ class FormatsTest(unittest.TestCase):
                 read_stl(path)
 
     def test_mgf_and_wigley_hydrostatics(self):
-        for case in ('supply_mgf', 's175_mgf', 'wigley_stl'):
+        for case in ('supply', 's175', 'wigley'):
             with self.subTest(case=case):
-                base = ROOT / 'vessels_capytaine' / case
+                base = ROOT / 'vessels' / case
                 c = json.loads((base / 'config.json').read_text())
                 v, f, _ = load_hull(c, base, False)
                 mesh = cpt.Mesh(vertices=v, faces=f)

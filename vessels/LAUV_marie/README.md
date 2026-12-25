@@ -39,17 +39,17 @@ Run this case from the repository root:
 
     python main.py LAUV_marie
 
-The generated MSS structure is written to vessels_capytaine/LAUV_marie_csv/LAUV_marie.mat.
+The generated MSS structure is written to vessels/LAUV_marie/LAUV_marie.mat.
 
 Plot the generated coefficients and RAOs from the repository root with:
 
-    python plot_results.py vessels_capytaine/LAUV_marie_csv/LAUV_marie.mat
+    python plot_vessel_mat_file.py vessels/LAUV_marie/LAUV_marie.mat
 
 Select another wave heading, for example 90 degrees, with:
 
-    python plot_results.py vessels_capytaine/LAUV_marie_csv/LAUV_marie.mat --heading 90
+    python plot_vessel_mat_file.py vessels/LAUV_marie/LAUV_marie.mat --heading 90
 
-The figures are saved in vessels_capytaine/LAUV_marie_csv/results/plots/.
+The figures are saved in vessels/LAUV_marie/results/plots/.
 
 With MSS on the MATLAB or GNU Octave path, load the generated vessel and use the vessel-independent functions to inspect its mesh and hydrodynamic data:
 

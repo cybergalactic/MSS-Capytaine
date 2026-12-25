@@ -9,10 +9,10 @@ originalPath = path;
 cleanup = onCleanup(@() cleanupHelper(helpers,originalPath)); %#ok<NASGU>
 copyfile(fullfile(root,'matlab','private','computeVesselDamping.m'),helpers);
 addpath(helpers);
-cases = {'testShip_csv','otter_55kg_csv', ...
-    'otter_80kg_csv','supply_mgf','s175_mgf','tanker_gdf','wigley_stl'};
+cases = {'testShip','otter_55kg', ...
+    'otter_80kg','supply','s175','tanker','wigley'};
 for c = 1:numel(cases)
-    base = fullfile(root,'vessels_capytaine',cases{c});
+    base = fullfile(root,'vessels',cases{c});
     config = jsondecode(fileread(fullfile(base,'config.json')));
     saved = load(fullfile(base,config.output_filename));
     v = saved.vessel;
@@ -36,7 +36,7 @@ for c = 1:numel(cases)
     end
 end
 % The submerged call uses the unchanged four-time-constant MSS interface.
-base = fullfile(root,'vessels_capytaine','LAUV_marie_csv');
+base = fullfile(root,'vessels','LAUV_marie');
 config = jsondecode(fileread(fullfile(base,'config.json')));
 auvSaved = load(fullfile(base,config.output_filename));
 auv = auvSaved.vessel;

@@ -1,9 +1,10 @@
 """Plot saved MSS FSD hydrodynamic results without rerunning the solver.
 
 Examples:
-    python plot_results.py
-    python plot_results.py vessels_capytaine/testShip_csv/testShip.mat --heading 90
-    python plot_results.py vessels_capytaine/wigley_stl/wigley.mat
+    python plot_vessel_mat_file.py
+    python plot_vessel_mat_file.py remus100.mat
+    python plot_vessel_mat_file.py testShip.mat --heading 90
+    python plot_vessel_mat_file.py vessels/wigley/wigley.mat
 
 Works with results from all four geometry formats. Saves six PNG files, plus
 a signed mean-drift plot when vessel.drift is available, in
@@ -25,12 +26,26 @@ from scipy.io import loadmat
 
 
 DOFS = ("Surge", "Sway", "Heave", "Roll", "Pitch", "Yaw")
-DEFAULT_RESULT = (
-    Path(__file__).resolve().parent
-    / "vessels_capytaine"
-    / "testShip_csv"
-    / "testShip.mat"
-)
+CATALOGUE = Path(__file__).resolve().parent / "vessels"
+DEFAULT_RESULT = CATALOGUE / "testShip" / "testShip.mat"
+
+
+def resolve_result(result: str | Path) -> Path:
+    """Use an existing path or look for a bare MAT filename in the catalogue."""
+    path = Path(result).expanduser()
+    if path.is_file():
+        return path.resolve()
+
+    if str(result) == path.name and path.suffix.lower() == ".mat":
+        matches = sorted(case / path.name for case in CATALOGUE.glob("*")
+                         if (case / path.name).is_file())
+        if len(matches) == 1:
+            return matches[0].resolve()
+        if matches:
+            choices = "\n".join(f"  {match}" for match in matches)
+            raise ValueError(f"Multiple files named {path.name}; pass a full path:\n{choices}")
+
+    raise FileNotFoundError(f"Result file not found: {result}. Run main.py to generate it.")
 
 
 def load_vessel(path: Path) -> object:
@@ -258,8 +273,8 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "result", nargs="?", type=Path, default=DEFAULT_RESULT,
-        help="MSS vessel .mat file (default: testShip_csv result)",
+        "result", nargs="?", default=DEFAULT_RESULT,
+        help="MSS vessel MAT-file path or catalogue filename (default: testShip.mat)",
     )
     parser.add_argument(
         "--heading", type=float, default=0.0,
@@ -274,9 +289,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    result_path = args.result.expanduser().resolve()
-    if not result_path.is_file():
-        parser.error(f"Result file not found: {result_path}; run main.py first")
+    try:
+        result_path = resolve_result(args.result)
+    except (FileNotFoundError, ValueError) as problem:
+        parser.error(str(problem))
     if not np.isfinite(args.heading):
         parser.error("--heading must be a finite number")
 

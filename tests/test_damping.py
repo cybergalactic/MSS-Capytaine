@@ -50,13 +50,13 @@ class DampingTest(unittest.TestCase):
                 validate_damping(dict(valid,nonlinear_456=invalid))
 
     def test_all_catalogue_inputs(self):
-        for path in (ROOT/'vessels_capytaine').glob('*/config.json'):
+        for path in (ROOT/'vessels').glob('*/config.json'):
             with self.subTest(case=path.parent.name):
                 config = json.loads(path.read_text())
                 validate_damping(config['viscous_damping'],config['submerged'])
 
     def test_refresh_preserves_hydrodynamics_and_cells(self):
-        source = ROOT/'vessels_capytaine/supply_mgf/supply.mat'
+        source = ROOT/'vessels/supply/supply.mat'
         before = loadmat(source)['vessel']
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)

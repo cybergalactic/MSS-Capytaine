@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from plot_results import drift_data, load_vessel  # noqa: E402
+from plot_vessel_mat_file import drift_data, load_vessel  # noqa: E402
 
 
 def check(path):
@@ -47,6 +47,6 @@ def check(path):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('result',nargs='?',type=Path,
-        default=ROOT/'vessels_capytaine/testShip_csv/testShip.mat')
+        default=ROOT/'vessels/testShip/testShip.mat')
     args=parser.parse_args()
     print(json.dumps(check(args.result),indent=2))

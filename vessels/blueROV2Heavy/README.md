@@ -28,7 +28,7 @@ The published case includes the prepared STL for direct use in Capytaine. To reb
 
 ```sh
 python -m pip install libigl==2.6.3
-python -m vessels_capytaine.blueROV2Heavy_stl.prepare_mesh
+python -m vessels.blueROV2Heavy.prepare_mesh
 python main.py blueROV2Heavy
 ```
 

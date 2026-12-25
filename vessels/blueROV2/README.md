@@ -11,7 +11,7 @@ Eleni Kelasidi photographed the BlueROV2 used in the SINTEF ACE field trials. Se
 Run the case from the repository root.
 
 ```sh
-python main.py blueROV2_stl
+python main.py blueROV2
 ```
 
 The case writes `blueROV2.mat` beside `config.json`. The MATLAB/Octave viewers accept `plotVesselGeometry('blueROV2')` and `plotVesselHydrodynamics('blueROV2')` with the repository's `matlab/` directory on the path.
@@ -39,7 +39,7 @@ A check at seven finite frequencies using 4,852 panels on the same surface chang
 
 ## Viscous damping
 
-The first model uses `T_1236 = [4, 4, 5, 5]` s for surge, sway, heave and yaw and `delta_zeta_45 = [0.2, 0.2]` for roll and pitch. The rule-of-thumb multipliers `nonlinear_456 = [5, 5, 5]` s/rad add rate-dependent damping in roll, pitch and yaw. Each corresponding diagonal damping coefficient is multiplied by `1 + 5 * abs(angular_rate)` with rates in rad/s. At 2°/s the increase is about 17%. These inputs are modeling assumptions. After a damping-only edit, run `python main.py blueROV2_stl --update-damping` to update the MAT file.
+The first model uses `T_1236 = [4, 4, 5, 5]` s for surge, sway, heave and yaw and `delta_zeta_45 = [0.2, 0.2]` for roll and pitch. The rule-of-thumb multipliers `nonlinear_456 = [5, 5, 5]` s/rad add rate-dependent damping in roll, pitch and yaw. Each corresponding diagonal damping coefficient is multiplied by `1 + 5 * abs(angular_rate)` with rates in rad/s. At 2°/s the increase is about 17%. These inputs are modeling assumptions. After a damping-only edit, run `python main.py blueROV2 --update-damping` to update the MAT file.
 
 ## Regenerate the panel STL
 
@@ -47,8 +47,8 @@ With the standard project requirements installed, run these commands from the re
 
 ```sh
 python -m pip install libigl==2.6.3
-python -m vessels_capytaine.blueROV2_stl.prepare_mesh
-python main.py blueROV2_stl
+python -m vessels.blueROV2.prepare_mesh
+python main.py blueROV2
 ```
 
 The generator reads the included source STL and checks winding, watertightness and symmetry before replacing `blueROV2_mesh.stl`. Use `--output path/to/mesh.stl` to write a separate copy. The supplied prepared STL works with the standard project requirements. The optional dependency is used only during mesh preparation.

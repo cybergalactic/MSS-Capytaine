@@ -219,4 +219,4 @@ __marimo__/
 .DS_Store
 
 # Local CAD sources and reference files for individual vessel cases
-/vessels_capytaine/*/_local/
+/vessels/*/_local/

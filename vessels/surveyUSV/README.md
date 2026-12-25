@@ -26,7 +26,7 @@ The [configuration](config.json) uses total surge, sway and yaw velocity-decay t
 
 ```sh
 python main.py surveyUSV
-python tests/check_mean_drift.py vessels_capytaine/surveyUSV_csv/surveyUSV.mat
+python tests/check_mean_drift.py vessels/surveyUSV/surveyUSV.mat
 ```
 
 ```matlab

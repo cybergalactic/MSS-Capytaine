@@ -9,7 +9,7 @@ copyfile(fullfile(root,'matlab','private','computeVesselDamping.m'),helpers);
 copyfile(fullfile(root,'matlab','private','computeVesselPeriods.m'),helpers);
 addpath(helpers);
 
-base = fullfile(root,'vessels_capytaine','testShip_csv');
+base = fullfile(root,'vessels','testShip');
 config = jsondecode(fileread(fullfile(base,'config.json')));
 saved = load(fullfile(base,config.output_filename),'vessel');
 vessel = saved.vessel;

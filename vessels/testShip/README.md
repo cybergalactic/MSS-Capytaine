@@ -77,15 +77,15 @@ python main.py testShip
 The generated MSS structure and panel geometry are written to:
 
 ```text
-vessels_capytaine/testShip_csv/testShip.mat
-vessels_capytaine/testShip_csv/results/generated_hull_panels.mat
+vessels/testShip/testShip.mat
+vessels/testShip/results/generated_hull_panels.mat
 ```
 
 Plot the generated coefficients and response amplitude operators with Python:
 
 ```sh
-python plot_results.py vessels_capytaine/testShip_csv/testShip.mat
-python plot_results.py vessels_capytaine/testShip_csv/testShip.mat --heading 90
+python plot_vessel_mat_file.py vessels/testShip/testShip.mat
+python plot_vessel_mat_file.py vessels/testShip/testShip.mat --heading 90
 ```
 
 With MSS on the MATLAB or GNU Octave path, load the generated vessel and use the vessel-independent functions to inspect its mesh and hydrodynamic data:
@@ -105,7 +105,7 @@ Generate, check and plot this case with:
 ```sh
 python main.py testShip
 python tests/check_mean_drift.py
-python plot_results.py
+python plot_vessel_mat_file.py
 ```
 
 The MAT file includes `vessel.drift.w` and three `vessel.drift.coeff` cells (surge, sway, yaw), containing real signed coefficients per squared wave amplitude. All quantities use MSS FSD about CG. `mean_drift.png` has three line plots, with one curve per propagation heading: solid lines for 0°–170° and dashed lines for 180°–350°. All 36 headings appear in the legend. `--heading` selects the first-order RAO plots; the drift figure always shows all headings. Plotting uses the saved MAT file without repeating BEM.

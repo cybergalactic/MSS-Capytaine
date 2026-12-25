@@ -1,6 +1,6 @@
 # Otter at 55 kg
 
-Approximate Otter twin-hull example: the MSS 55 kg base vessel plus 0 kg additional payload. The companion [otter_80kg](../otter_80kg_csv/README.md) case uses the same underlying physical hull at a different loading condition. These are assumed contours, not measured Otter lines or a validated wave model.
+Approximate Otter twin-hull example: the MSS 55 kg base vessel plus 0 kg additional payload. The companion [otter_80kg](../otter_80kg/README.md) case uses the same underlying physical hull at a different loading condition. These are assumed contours, not measured Otter lines or a validated wave model.
 
 - `config.json`: total mass, FSD CG, gyration radii, hull spacing and frequencies.
 - `offset_points.csv`: one demi-hull, with breadths measured from its local centerline.
@@ -12,7 +12,7 @@ The JSON spacing of 0.79 m places the two hulls at y = ±0.395 m. All public coo
 Run from the repository root:
 
 ```sh
-python main.py otter_55kg_csv
+python main.py otter_55kg
 ```
 
 Preview the sections before solving, then repeat to see the saved mesh:
@@ -29,4 +29,4 @@ Optional [geometry derivation, sources and reproduction script](../../tests/otte
 
 ## Velocity-decay time constants
 
-`T_126 = [5, 0.5, 1]` seconds specifies total surge, sway and yaw damping targets. MATLAB displays the potential-flow T_max values and rejects infeasible requests; it does not clamp them. The starting values come from the MSS Otter sea-trial calibration. Their transfer to the approximate wave model and this lighter load still needs validation. After damping-only edits, run `python main.py otter_55kg_csv --update-damping` to refresh the MAT settings without solving again.
+`T_126 = [5, 0.5, 1]` seconds specifies total surge, sway and yaw damping targets. MATLAB displays the potential-flow T_max values and rejects infeasible requests; it does not clamp them. The starting values come from the MSS Otter sea-trial calibration. Their transfer to the approximate wave model and this lighter load still needs validation. After damping-only edits, run `python main.py otter_55kg --update-damping` to refresh the MAT settings without solving again.

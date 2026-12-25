@@ -7,7 +7,7 @@ The workflow is **MGF geometry → Capytaine → MSS MAT file**. An existing MGF
 The loading is Lpp 175 m, draft 9.5 m, mass 24,609,620 kg, FSD CG approximately `[-2.5474801, 0, -0.0500002]` m, and CG radii of gyration approximately `[8.331, 42, 42]` m. JSON contains only geometry, loading, frequency, meshing and damping inputs. Other supported vessel properties are computed from the hull and inertia. No ShipX coefficient tables, roll-tank damping or drift forces are appended, and no ShipX comparison workflow is included.
 
 ```sh
-python main.py s175_mgf
+python main.py s175
 ```
 
 S175 uses 36 positive finite frequencies from 0.1047198 to 3.141593 rad/s. Capytaine separately computes zero- and infinite-frequency radiation; infinity is stored at the MSS marker `10`, which is excluded from RAOs and finite-frequency integration.
@@ -26,7 +26,7 @@ vessel = plotVesselHydrodynamics('s175');
 
 Results are written to `s175.mat`, `results/hydrostatics.json` and the generated hull-panel files. The format suffix stays in the catalogue folder; the MAT filename and body name remain `s175`.
 
-`T_126 = [11.9, 2, 1.8]` s, `delta_zeta_345 = [0, 0.2, 0]` and `nonlinear_456 = [5, 0, 0]` are example damping settings stored in JSON and the MAT file. With the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s, T_max is approximately [54.0832, 2.25997, 2.42599] s. Damping-only edits can be applied with `python main.py s175_mgf --update-damping` without repeating BEM. See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md).
+`T_126 = [11.9, 2, 1.8]` s, `delta_zeta_345 = [0, 0.2, 0]` and `nonlinear_456 = [5, 0, 0]` are example damping settings stored in JSON and the MAT file. With the default Pierson–Moskowitz parameter `omega_p = 1.0` rad/s, T_max is approximately [54.0832, 2.25997, 2.42599] s. Damping-only edits can be applied with `python main.py s175 --update-damping` without repeating BEM. See the [JSON guide](../../How%20to%20configure%20the%20vessel%20JSON%20file.md).
 
 The included saved MAT file contains zero-speed first-order hydrodynamics and diagonal mean-drift coefficients under `vessel.drift`. The drift coefficients are signed surge, sway and yaw loads per squared incident wave amplitude. Cross-frequency QTFs are not computed.
 

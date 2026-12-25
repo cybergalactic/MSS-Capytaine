@@ -30,9 +30,9 @@ class StabilityTest(unittest.TestCase):
             _check_transverse_stability({'center_of_mass_m': [0, 0, z]}, 10)
 
     def test_real_tanker_and_supply_signs(self):
-        for case in ('tanker_gdf', 'supply_mgf'):
+        for case in ('tanker', 'supply'):
             with self.subTest(case=case):
-                base = ROOT / 'vessels_capytaine' / case
+                base = ROOT / 'vessels' / case
                 config = json.loads((base / 'config.json').read_text())
                 v, f, _ = load_hull(config, base, False)
                 mesh = cpt.Mesh(vertices=v, faces=f)

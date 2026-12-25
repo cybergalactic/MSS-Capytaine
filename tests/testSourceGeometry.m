@@ -12,8 +12,8 @@ end
 original_path=path;
 restore_path=onCleanup(@() path(original_path));
 addpath(fullfile(fileparts(which('plotVesselGeometry')),'private'));
-cases={'testShip_csv','LAUV_marie_csv', ...
-    'supply_mgf','s175_mgf','tanker_gdf','wigley_stl'};
+cases={'testShip','LAUV_marie', ...
+    'supply','s175','tanker','wigley'};
 expected={'csv','csv','mgf','mgf','gdf','stl'};
 geometries=cell(size(cases));
 folder=tempname; mkdir(folder); cleanup=onCleanup(@() rmdir(folder,'s'));
@@ -27,10 +27,9 @@ assert(exist('tanker','file')==2 && ~isfile('tanker'));
 assert(exist('supply','file')==2 && ~isfile('supply'));
 for i=1:numel(cases)
     a=readVesselGeometry(cases{i}); assert(strcmp(a.format,expected{i}));
-    [~,short_name]=vesselCatalogueCase(cases{i});
-    short=readVesselGeometry(short_name);
-    assert(strcmp(short.path,a.path));
-    assert(isequal(short.vertices,a.vertices)); assert(isequal(short.sections,a.sections));
+    legacy=readVesselGeometry([cases{i} '_' expected{i}]);
+    assert(strcmp(legacy.path,a.path));
+    assert(isequal(legacy.vertices,a.vertices)); assert(isequal(legacy.sections,a.sections));
     assert(~isempty(a.vertices) || ~isempty(a.sections));
     mesh=readCapytaineMesh(a);
     assert(mesh.available);
