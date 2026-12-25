@@ -223,3 +223,7 @@ __marimo__/
 
 # Generated vessel plots
 /vessels/*/results/plots/*.png
+
+# Plots referenced in the documentation
+!/vessels/blueROV2/results/plots/blueROV2_mean_drift_2to3.png
+!/vessels/testShip/results/plots/mean_drift.png
