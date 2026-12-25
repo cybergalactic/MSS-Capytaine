@@ -82,11 +82,11 @@ The exported `vessel` structure contains:
 | `velocities` | Vessel-speed grid, currently `[0]` |
 | `powerBased` | Inputs used by MATLAB to compute the constant power-based `Bv` |
 
-Set `craft_CO_shift_m` and `craft_CO_description` in `config.json`. All supplied cases use a zero shift, placing CO at CG. The exporter saves `vessel.r_bG = -vessel.craft_CO_shift_m` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:) - vessel.craft_CO_shift_m`. `vessel.main.CG` and `vessel.main.CB` locate the centers from the geometry origin. When a controller uses a displaced CO, the equations at CG use the CG-relative lever arms and loads.
+Set `craft_CO_shift_m` and `craft_CO_description` in `config.json`. A zero shift places CO at CG. REMUS 100 places CO on the hull centerline 0.02 m above CG. The exporter saves `vessel.r_bG = -vessel.craft_CO_shift_m` and `vessel.r_bB = vessel.main.CB(:) - vessel.main.CG(:) - vessel.craft_CO_shift_m`. `vessel.main.CG` and `vessel.main.CB` locate the centers from the geometry origin. When a controller uses a displaced CO, the equations at CG use the CG-relative lever arms and loads.
 
 For surface vessels, `vessel.main.CF` stores the center of flotation in the same geometry coordinates as `vessel.main.CG` and `vessel.main.CB`. Thus `x_F = CF(1) - CG(1)`. The hydrostatic restoring matrix is constructed as `G35 = G53 = -G33*x_F` and includes the corresponding `G33*x_F^2` contribution in `G55`.
 
-Pre-generated copies are included in the MSS [`HYDRO/vessels_capytaine`](https://github.com/cybergalactic/MSS/tree/master/HYDRO/vessels_capytaine) catalog. You need Python and Capytaine to regenerate the hydrodynamic data, but not to load the included `.mat` files in MSS.
+Pre-generated copies of selected cases are included in the MSS [`HYDRO/vessels_capytaine`](https://github.com/cybergalactic/MSS/tree/master/HYDRO/vessels_capytaine) catalog. You need Python and Capytaine to regenerate the hydrodynamic data, but not to load the included `.mat` files in MSS.
 
 ## Requirements
 
@@ -123,6 +123,7 @@ List or select vessel-format catalogue folders (unique short names also work):
 python main.py --list
 python main.py testShip_csv
 python main.py LAUV_marie_csv
+python main.py remus100_csv
 python main.py blueROV2_stl
 python main.py blueROV2Heavy_stl
 python main.py otter_55kg_csv
@@ -181,6 +182,7 @@ matlab/                         Two public plotting functions
   private/                      Internal source/mesh readers and catalogue lookup
 vessels_capytaine/
   LAUV_marie_csv/
+  remus100_csv/
   blueROV2_stl/
   blueROV2Heavy_stl/
   otter_55kg_csv/
