@@ -4,13 +4,15 @@ Examples:
     python plot_vessel_mat_file.py
     python plot_vessel_mat_file.py remus100.mat
     python plot_vessel_mat_file.py testShip.mat --heading 90
-    python plot_vessel_mat_file.py vessels/wigley/wigley.mat
+    python plot_vessel_mat_file.py vessels/wigley/wigley.mat --no-show
 
-Works with results from all four geometry formats. Saves six PNG files, plus
-a signed mean-drift plot when vessel.drift is available, in
-results/plots/ beside the result unless --output-dir is supplied. The JSON
-output_dir customizes the supporting results folder. The 10 rad/s
-coefficient marker represents infinite frequency; RAOs use finite frequencies.
+Works with results from all four geometry formats. Opens the figures on
+screen and saves six PNG files, plus a signed mean-drift plot when
+vessel.drift is available. Use --no-show to save the PNGs in batch runs.
+The default plot folder is results/plots/ beside the MAT-file. Set output_dir
+in the case JSON to change the supporting results folder, or pass --output-dir
+to choose the plot folder directly. The 10 rad/s coefficient marker
+represents infinite frequency. RAOs use finite frequencies.
 MATLAB/Octave plotVesselGeometry shows source geometry and saved solver hull
 panels together in two vertically stacked subplots; plotVesselHydrodynamics displays MSS analyses.
 """
@@ -285,7 +287,8 @@ def main() -> None:
         help="Directory for PNG files (default: JSON output_dir/plots, or results/plots)",
     )
     parser.add_argument(
-        "--show", action="store_true", help="Keep plot windows open",
+        "--show", action=argparse.BooleanOptionalAction, default=True,
+        help="show the plots on screen after saving the PNGs (default: show)",
     )
     args = parser.parse_args()
 
