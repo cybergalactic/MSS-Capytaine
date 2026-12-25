@@ -8,6 +8,7 @@ Use `vessels_capytaine/<case>/_local/` for private CAD files, reference PDFs, an
 | --- | --- | --- |
 | [testShip_csv](testShip_csv/) | Native CSV offsets | `testShip.mat` |
 | [LAUV_marie_csv](LAUV_marie_csv/) | CSV offsets, submerged vehicle | `LAUV_marie.mat` |
+| [remus100_csv](remus100_csv/) | CSV offsets, submerged spheroid | `remus100.mat` |
 | [blueROV2_stl](blueROV2_stl/) | Prepared STL, submerged open-frame vehicle | `blueROV2.mat` |
 | [blueROV2Heavy_stl](blueROV2Heavy_stl/) | Prepared STL, eight-thruster Heavy Configuration | `blueROV2Heavy.mat` |
 | [otter_55kg_csv](otter_55kg_csv/) | Approximate twin hull, no payload | `otter_55kg.mat` |
@@ -38,7 +39,7 @@ JSON contains geometry, loading, frequency, meshing and damping inputs. Derived 
 
 All public geometry and results use MSS FSD. MGF/GDF keep their native file conventions and are converted internally. See the [JSON guide](../How%20to%20configure%20the%20vessel%20JSON%20file.md).
 
-Each case defines `craft_CO_shift_m` from CG to the GNC origin and names that point in `craft_CO_description`. The supplied zero shifts put CO at CG.
+Each case defines `craft_CO_shift_m` from CG to the GNC origin and names that point in `craft_CO_description`. A zero shift puts CO at CG. REMUS 100 places CO on the hull centerline 0.02 m above CG.
 
 The MGF cases produce zero-speed data. The solver exports diagonal Capytaine mean drift in `vessel.drift`, included in all supplied vessel MAT files. The testShip case also includes a line plot of the signed coefficients at all 36 headings. Cross-frequency QTFs are not computed.
 
