@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays: catches new dependency releases
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MPLBACKEND: Agg
+  PYTHONUTF8: "1"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install ruff==0.17.8
+      # Errors only (syntax, undefined names, unused imports); no style rules.
+      - run: ruff check --select E9,F .
+
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python }}, Capytaine ${{ matrix.capytaine || 'latest 3.x' }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Oldest versions the README supports
+          - {os: ubuntu-latest, python: "3.11", capytaine: "3.0.0"}
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.13"}
+          - {os: macos-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - if: matrix.capytaine
+        run: python -m pip install "capytaine==${{ matrix.capytaine }}"
+      - run: python -m unittest discover -s tests -v
+      - name: Check every saved vessel MAT-file
+        shell: bash
+        run: |
+          for file in vessels/*/*.mat; do
+            echo "== $file"
+            python tests/check_mean_drift.py "$file"
+          done
+      - name: Smoke-test the command line tools
+        run: |
+          python main.py --list
+          python plot_vessel_mat_file.py --no-show
+
+  octave:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+      # testMSSDampingConfig, testPowerBasedSpectrum, testWamit* need an MSS checkout.
+      - name: Run the standalone reader checks
+        run: |
+          for name in testSourceGeometry testDemihullGeometry testSavedMesh testDamping testStandalonePeriods; do
+            echo "== $name"
+            octave --no-gui --quiet --eval "addpath('matlab'); addpath('tests'); $name();"
+          done
+
+  solve:
+    # A full BEM solve takes several minutes, so it is not run on each push.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python main.py LAUV_marie
+      - run: python tests/check_mean_drift.py vessels/LAUV_marie/LAUV_marie.mat
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LAUV_marie
+          path: |
+            vessels/LAUV_marie/LAUV_marie.mat
+            vessels/LAUV_marie/results/
