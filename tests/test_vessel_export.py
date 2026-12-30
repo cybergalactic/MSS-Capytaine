@@ -17,7 +17,10 @@ from plot_vessel_mat_file import coefficient, drift_data, load_vessel, rao_data,
 class VesselExportTest(unittest.TestCase):
     def test_mat_filename_lookup_prefers_local_file_and_rejects_ambiguity(self):
         with tempfile.TemporaryDirectory() as directory, chdir(directory):
-            catalogue = Path.cwd() / "vessels"
+            # resolve_result returns resolved paths; Windows temporary folders
+            # may be spelled with short names such as RUNNER~1.
+            base = Path.cwd().resolve()
+            catalogue = base / "vessels"
             first = catalogue / "first" / "vessel.mat"
             first.parent.mkdir(parents=True)
             first.touch()
@@ -33,7 +36,7 @@ class VesselExportTest(unittest.TestCase):
                     resolve_result("vessel.mat")
                 self.assertEqual(resolve_result("vessels/first/vessel.mat"), first)
 
-                local = Path.cwd() / "vessel.mat"
+                local = base / "vessel.mat"
                 local.touch()
                 self.assertEqual(resolve_result("vessel.mat"), local)
 
