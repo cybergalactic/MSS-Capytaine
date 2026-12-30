@@ -1,0 +1,11 @@
+[run]
+branch = True
+# Listing the source also reports files that no test imports.
+source = .
+omit =
+    tests/*
+    vessels/*
+
+[report]
+show_missing = True
+skip_empty = True
