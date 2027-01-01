@@ -105,25 +105,38 @@ The command above installs the local checkout. Once this version is published on
 
 ## Quick start
 
-With the environment active, open a writable working directory outside the repository and run:
+### Create your own vessel
+
+With the environment active, choose a working directory outside the repository. Replace `myVessel` with a new name of your choice.
 
 ```sh
-msscapytaine --list
-msscapytaine --init testShip
-msscapytaine testShip
+msscapytaine --init myVessel
 ```
 
-The first command lists the supplied cases. The second copies the JSON and geometry into `testShip/` and refuses to overwrite an existing folder. The last command solves the case and writes `testShip/testShip.mat` and `testShip/results/`. You can omit `--init` to copy and solve a supplied example in one step.
+This creates a new folder using **testShip** as a template. The original example stays unchanged. If the folder already exists, `--init` stops without overwriting it.
 
-For a new hull, run `msscapytaine --init myVessel`. This starts from the **testShip** example with the new name. Replace the offsets, mass properties and other [configuration settings](How%20to%20configure%20the%20vessel%20JSON%20file.md) before running `msscapytaine myVessel`.
+Before solving, edit the two files in `myVessel/`:
 
-The installed command checks `<case>/config.json` first, then `vessels/<case>/config.json`, then the packaged examples. Use an explicit JSON path to select a specific file. Running a solve replaces the existing results for that case.
+1. Replace the sample hull sections in `offset_points.csv` with your own geometry.
+2. Update the mass, center of gravity, radii of gyration and solver settings in `config.json`. For STL, MGF or GDF geometry, set `geometry_file` to your filename. See the [configuration guide](How%20to%20configure%20the%20vessel%20JSON%20file.md).
+
+From the directory containing `myVessel/`, run:
 
 ```sh
-msscapytaine myVessel/config.json
-# After editing only the damping settings in the JSON
+msscapytaine myVessel
+```
+
+The solver writes `myVessel/myVessel.mat` and supporting files in `myVessel/results/`. Running it again replaces the computed results. If you change only the damping settings, update the existing MAT-file without repeating the solve:
+
+```sh
 msscapytaine myVessel --update-damping
 ```
+
+### Run a supplied example
+
+Use `msscapytaine --list` to see the examples. In an empty working directory, `msscapytaine testShip` copies the example inputs and solves the case in one step.
+
+The command checks `<case>/config.json` first, then `vessels/<case>/config.json`, then the packaged examples. **Running a supplied case by name from the repository root can overwrite its saved results.** To select a specific configuration, use an explicit path such as `msscapytaine myVessel/config.json`.
 
 You can also use `python -m msscapytaine` with the same arguments. The [repository](https://github.com/cybergalactic/MSS-Capytaine) includes the MATLAB/Octave viewers, Python plotting script and saved results. For external cases, pass the JSON path to the MATLAB viewers. Only the MSS simulation models require MSS.
 
@@ -134,7 +147,7 @@ Both functions accept a JSON filename as a string or `pathlib.Path` and return t
 ```python
 import msscapytaine as mss
 
-config = "testShip/config.json"
+config = "myVessel/config.json"
 mat_file = mss.run(config)
 
 # After editing only the damping settings
