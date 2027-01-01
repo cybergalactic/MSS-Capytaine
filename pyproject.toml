@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msscapytaine"
+dynamic = ["version", "dependencies"]
+description = "Compute Capytaine hydrodynamics and export MSS vessel MAT-files"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Thor I. Fossen"}]
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*.txt"]
+
+[project.urls]
+Repository = "https://github.com/cybergalactic/MSS-Capytaine"
+
+[project.scripts]
+msscapytaine = "msscapytaine.cli:main"
+
+[tool.setuptools]
+packages = ["msscapytaine", "msscapytaine.vessels"]
+package-dir = {msscapytaine = "src", "msscapytaine.vessels" = "vessels"}
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "msscapytaine.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+# Ship only public inputs, never local cases, generated results or CAD sources.
+[tool.setuptools.package-data]
+"msscapytaine.vessels" = [
+    "LAUV_marie/config.json",
+    "LAUV_marie/offset_points.csv",
+    "blueROV2/config.json",
+    "blueROV2/blueROV2_mesh.stl",
+    "blueROV2Heavy/config.json",
+    "blueROV2Heavy/blueROV2Heavy_mesh.stl",
+    "otter_55kg/config.json",
+    "otter_55kg/offset_points.csv",
+    "otter_80kg/config.json",
+    "otter_80kg/offset_points.csv",
+    "remus100/config.json",
+    "remus100/offset_points.csv",
+    "s175/config.json",
+    "s175/s175.mgf",
+    "supply/config.json",
+    "supply/supply.mgf",
+    "surveyUSV/config.json",
+    "surveyUSV/offset_points.csv",
+    "tanker/config.json",
+    "tanker/tanker.gdf",
+    "testShip/config.json",
+    "testShip/offset_points.csv",
+    "wigley/config.json",
+    "wigley/wigley.stl",
+]

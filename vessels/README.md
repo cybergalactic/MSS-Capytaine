@@ -1,6 +1,8 @@
 # Capytaine vessel catalogue
 
-Each folder is named for the vessel or loading case and contains `config.json`, source geometry, a README and the main vessel MAT-file. Supporting hydrostatics, generated panels and plots are stored under `results/` or the configured `output_dir`.
+With the [installed package](../README.md#installation), use `msscapytaine --list` to list examples and `msscapytaine --init supply` to copy the supply inputs into a new local folder. Run `msscapytaine supply` to generate the MAT-file. The package includes the configuration and source geometry for each case. Saved results and the viewers are available in the repository.
+
+Each repository folder is named for the vessel or loading case and contains `config.json`, source geometry, a README and the main vessel MAT-file. Supporting hydrostatics, generated panels and plots are stored under `results/` or the configured `output_dir`.
 
 Use `vessels/<case>/_local/` for private CAD files, reference PDFs, and other files specific to your checkout. Git ignores this directory in each vessel case. Keep the geometry referenced by `config.json` with the published case so the hydrodynamic results can be regenerated from a fresh checkout.
 

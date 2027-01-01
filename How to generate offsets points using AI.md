@@ -100,7 +100,7 @@ Check the returned CSV against the drawings and dimensions before using it:
 3. Compare the maximum breadth, draft or body height, and longitudinal extent with the intended geometry. Total x extent need not equal Lpp.
 4. Inspect sections for abrupt jumps, unintended asymmetry between bow and stern, and unrealistic flat or pinched regions. Extra interpolation cannot recover shape that was missing from the source data.
 
-Save the file as `vessels/myVessel/offset_points.csv`. Save the sources and assumptions in `vessels/myVessel/README.md`.
+With the [installed package](README.md#installation), run `msscapytaine --init myVessel` and replace `myVessel/offset_points.csv` with the checked CSV. For the repository workflow, save it as `vessels/myVessel/offset_points.csv`. Record sources and assumptions in a README beside the CSV.
 
 ## 5. Configure, solve, and inspect
 
@@ -111,7 +111,7 @@ addpath('/path/to/MSS-Capytaine/matlab')
 plotVesselGeometry('myVessel')
 ```
 
-Then run from the repository root:
+For an external case, pass the JSON path to the viewers and solve with `msscapytaine myVessel/config.json`. For a catalogue case, run from the repository root:
 
 ```sh
 python main.py myVessel

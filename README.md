@@ -1,6 +1,6 @@
 # MSS-Capytaine
 
-Version **1.2** · [Repository layout](#repository-layout)
+Version **1.3.0** · [Installation](#installation) · [Python API](#python-api) · [Repository layout](#repository-layout)
 
 MSS-Capytaine is a Python add-on for the [Marine Systems Simulator (MSS)](https://github.com/cybergalactic/MSS), maintained independently of the [Capytaine](https://capytaine.org/) project. It uses the Capytaine boundary-element solver to compute 6-DOF linear potential-flow hydrodynamics and exports the results as the standard MATLAB/Octave `vessel` structure used by MSS.
 
@@ -88,26 +88,62 @@ For surface vessels, `vessel.main.CF` stores the center of flotation in the same
 
 Pre-generated copies of selected cases are included in the MSS [`HYDRO/vessels_capytaine`](https://github.com/cybergalactic/MSS/tree/master/HYDRO/vessels_capytaine) catalog. You need Python and Capytaine to regenerate the hydrodynamic data, but not to load the included `.mat` files in MSS.
 
-## Requirements
+## Installation
 
-The Python calculation requires:
-
-- Python 3.11 or later;
-- Capytaine 3.0 or later;
-- NumPy, SciPy, and Xarray; and
-- Matplotlib for the optional Python plots.
-
-The current workflow was developed and tested with Python 3.11 and Capytaine 3.0.0. A basic virtual environment can be created with:
+Use Python 3.11 or later. From the root of the downloaded or cloned MSS-Capytaine repository, create a virtual environment and install the package:
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install .
+msscapytaine --version
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate` instead. Neither the Python calculation nor the MATLAB/Octave result viewers require an MSS installation. MSS is needed to run its simulation models.
+On Windows, activate the environment with `.venv\Scripts\activate`. Pip installs Capytaine 3.x, NumPy, SciPy, Xarray and Matplotlib automatically. For development, use `python -m pip install -e .` so source changes take effect immediately.
+
+The command above installs the local checkout. Once this version is published on PyPI, `python -m pip install msscapytaine` will install it without a checkout.
 
 ## Quick start
+
+With the environment active, open a writable working directory outside the repository and run:
+
+```sh
+msscapytaine --list
+msscapytaine --init testShip
+msscapytaine testShip
+```
+
+The first command lists the supplied cases. The second copies the JSON and geometry into `testShip/` and refuses to overwrite an existing folder. The last command solves the case and writes `testShip/testShip.mat` and `testShip/results/`. You can omit `--init` to copy and solve a supplied example in one step.
+
+For a new hull, run `msscapytaine --init myVessel`. This starts from the **testShip** example with the new name. Replace the offsets, mass properties and other [configuration settings](How%20to%20configure%20the%20vessel%20JSON%20file.md) before running `msscapytaine myVessel`.
+
+The installed command checks `<case>/config.json` first, then `vessels/<case>/config.json`, then the packaged examples. Use an explicit JSON path to select a specific file. Running a solve replaces the existing results for that case.
+
+```sh
+msscapytaine myVessel/config.json
+# After editing only the damping settings in the JSON
+msscapytaine myVessel --update-damping
+```
+
+You can also use `python -m msscapytaine` with the same arguments. The [repository](https://github.com/cybergalactic/MSS-Capytaine) includes the MATLAB/Octave viewers, Python plotting script and saved results. For external cases, pass the JSON path to the MATLAB viewers. Only the MSS simulation models require MSS.
+
+## Python API
+
+Both functions accept a JSON filename as a string or `pathlib.Path` and return the path to the MAT-file.
+
+```python
+import msscapytaine as mss
+
+config = "testShip/config.json"
+mat_file = mss.run(config)
+
+# After editing only the damping settings
+mss.update_damping(config)
+```
+
+## Running from a GitHub checkout
+
+The original workflow remains available without installing the package. Install the dependencies with `python -m pip install -r requirements.txt`. The examples below use the repository's `vessels/` catalogue.
 
 Run the default surface-vessel calculation from the repository root:
 
@@ -171,9 +207,12 @@ plotVesselHydrodynamics('LAUV_marie');
 ## Repository layout
 
 ```text
-main.py                         Run a case or list the catalogue with --list
+pyproject.toml                  Package metadata, command and public case inputs
+main.py                         Run a case directly from the checkout
 plot_vessel_mat_file.py         Plot hydrodynamics from a saved MSS vessel MAT-file
-src/                            Geometry readers, mesh generation and solver
+src/                            Installed as msscapytaine
+  __init__.py                   Public run and update_damping functions
+  cli.py                        Shared command-line interface
 tests/                          Checks and numerical comparisons
   compare_tanker_wamit.py       Compare saved tanker results with MSS WAMIT
 matlab/                         Two public plotting functions
@@ -395,7 +434,7 @@ BibTeX:
 
 The original MSS-Capytaine code is distributed under the [MIT License](LICENSE), copyright 2026 Thor I. Fossen. Retain the copyright and license notices in copies or substantial portions of that code.
 
-Capytaine 3.x is installed separately and is licensed under Apache 2.0. The `bounded_lid` routine in [`src/hull_geometry.py`](src/hull_geometry.py) adapts Capytaine 3.0.0's `Mesh.generate_lid` and is distributed under [Apache 2.0](LICENSES/Apache-2.0.txt).
+Capytaine 3.x is a dependency and is licensed under Apache 2.0. The `bounded_lid` routine in [`src/hull_geometry.py`](src/hull_geometry.py) adapts Capytaine 3.0.0's `Mesh.generate_lid` and is distributed under [Apache 2.0](LICENSES/Apache-2.0.txt).
 
 ## Related projects
 

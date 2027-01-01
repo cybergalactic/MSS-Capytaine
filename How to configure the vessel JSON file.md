@@ -6,7 +6,9 @@ A case consists of a JSON configuration and geometry in CSV, MGF, GDF or STL for
 
 ## 1. Create a case folder
 
-Create `vessels/myVessel/`, using letters, numbers, underscores or hyphens for the folder name. Set `body_name` to `myVessel` and `output_filename` to `myVessel.mat`. The main MAT-file is written beside `config.json`. Supporting hydrostatics, panels and plots are stored under `output_dir`, which defaults to `results/`.
+With the [installed package](README.md#installation), run `msscapytaine --init myVessel` in your working directory. This creates `myVessel/config.json` and `myVessel/offset_points.csv` using testShip as a starting point. Replace the sample geometry and physical inputs with your own. To start from a supplied case instead, use its exact name, for example `msscapytaine --init LAUV_marie`.
+
+For the repository workflow, create `vessels/myVessel/`, using letters, numbers, underscores or hyphens for the folder name. Set `body_name` to `myVessel` and `output_filename` to `myVessel.mat`. The main MAT-file is written beside `config.json`. Supporting hydrostatics, panels and plots are stored under `output_dir`, which defaults to `results/`.
 
 Choose the closest starting point:
 
@@ -19,7 +21,7 @@ Choose the closest starting point:
 | ShipX hull sections | VERES MGF (`.mgf`) | [supply/config.json](vessels/supply/config.json) |
 | Existing triangle mesh | ASCII or binary STL (`.stl`) | [wigley/config.json](vessels/wigley/config.json) |
 
-Copy the selected configuration into the new case folder as `config.json`. Place the geometry file there and set `geometry_file` to its filename. Relative paths in the JSON start from the case folder. Run the command from the repository root.
+Copy the selected configuration into the new case folder as `config.json`. Place the geometry file there and set `geometry_file` to its filename. Relative paths in the JSON start from the case folder.
 
 If you need a CSV, follow [How to generate offset points using AI](How%20to%20generate%20offsets%20points%20using%20AI.md). Run the case using its folder name or a unique JSON `body_name`. If you already have geometry in MGF, GDF or STL, set `geometry_file` to that file.
 
@@ -132,7 +134,9 @@ The CO fields set the origin used to express the exported `vessel.r_bG` and `ves
 
 ## 3. Run and inspect
 
-From the repository root:
+With the installed package, run `msscapytaine myVessel/config.json` from the directory containing `myVessel/`. Pass the JSON path to the repository's MATLAB viewers for cases outside the catalogue, for example `plotVesselGeometry('myVessel/config.json')`.
+
+For a case in `vessels/`, run from the repository root:
 
 ```sh
 python main.py myVessel
@@ -434,6 +438,8 @@ After changing **only** damping settings, refresh an existing MAT file:
 ```sh
 python main.py supply --update-damping
 ```
+
+With the installed package, use `msscapytaine supply --update-damping` from the directory containing the solved case.
 
 This replaces damping metadata without a BEM solve, preserves the raw hydrodynamic arrays, and clears derived damping/model caches if present. It does not apply changes to geometry, mass, CG, inertia or the frequency grid; those require an appropriate new solve/export. Repeat MATLAB processing after the refresh. The Python-exported motion RAOs use potential damping only, so the damping settings do not change those saved RAOs.
 
