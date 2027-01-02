@@ -96,7 +96,7 @@ Pip installs into the environment used by `python`. You can use an existing envi
 
 ### Install from PyPI
 
-For releases available on PyPI, run this command from any directory.
+MSS-Capytaine is now available on PyPI. Run the command below from any directory. [Package page](https://pypi.org/project/msscapytaine/)
 
 ```sh
 python -m pip install msscapytaine
