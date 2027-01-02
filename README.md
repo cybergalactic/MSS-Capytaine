@@ -96,7 +96,7 @@ Pip installs into the environment used by `python`. You can use an existing envi
 
 ### Install from PyPI
 
-Once this version is published on PyPI, you can install it from any directory without downloading the repository. Until then, use the local checkout method below.
+For releases available on PyPI, run this command from any directory.
 
 ```sh
 python -m pip install msscapytaine
@@ -104,7 +104,7 @@ python -m pip install msscapytaine
 
 ### Install from a local checkout
 
-Download or clone the MSS-Capytaine repository, then run this command from the repository root.
+To install a version directly from the source, download or clone the MSS-Capytaine repository and run this command from the repository root.
 
 ```sh
 python -m pip install .
