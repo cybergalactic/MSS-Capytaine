@@ -90,24 +90,48 @@ Pre-generated copies of selected cases are included in the MSS [`HYDRO/vessels_c
 
 ## Installation
 
-Use Python 3.11 or later. From the root of the downloaded or cloned MSS-Capytaine repository, create a virtual environment and install the package:
+Use Python 3.11 or later. Both methods below install MSS-Capytaine and all its required Python dependencies automatically, including Capytaine 3.x, NumPy, SciPy, Xarray, and Matplotlib.
+
+Pip installs into the environment used by `python`. You can use an existing environment that allows pip installs or create a virtual environment to keep MSS-Capytaine separate.
+
+### Install from PyPI
+
+Once this version is published on PyPI, you can install it from any directory without downloading the repository. Until then, use the local checkout method below.
+
+```sh
+python -m pip install msscapytaine
+```
+
+### Install from a local checkout
+
+Download or clone the MSS-Capytaine repository, then run this command from the repository root.
+
+```sh
+python -m pip install .
+```
+
+For development, use `python -m pip install -e .` so source changes take effect immediately.
+
+### Optional virtual environment
+
+If you choose to create a virtual environment, activate it before running either install command. On macOS and Linux, use these commands.
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install .
-msscapytaine --version
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate`. Pip installs Capytaine 3.x, NumPy, SciPy, Xarray and Matplotlib automatically. For development, use `python -m pip install -e .` so source changes take effect immediately.
+On Windows, use the same creation command, then activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `.venv\Scripts\activate.bat` in Command Prompt.
 
-The command above installs the local checkout. Once this version is published on PyPI, `python -m pip install msscapytaine` will install it without a checkout.
+If you created a virtual environment, activate it again in each new terminal where you want to run MSS-Capytaine.
+
+After installing, run `msscapytaine --version` to check that the command is available.
 
 ## Quick start
 
 ### Create your own vessel
 
-With the environment active, choose a working directory outside the repository. Replace `myVessel` with a new name of your choice.
+Choose a working directory for your vessel cases, such as a new folder outside the repository. Replace `myVessel` with a new name of your choice.
 
 ```sh
 msscapytaine --init myVessel
